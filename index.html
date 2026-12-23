@@ -161,6 +161,27 @@ body.arabic .note{text-align:right}
 }
 </style>
 
+<style>
+#dna3d{height:calc(100vh - 70px);min-height:480px;max-height:900px;margin:-34px 0;min-width:0;overflow:hidden;touch-action:pan-y;cursor:grab}
+[data-theme=dark] #dna3d canvas{filter:drop-shadow(0 0 14px var(--dna-glow))}
+@media(max-width:800px){#dna3d{height:560px;margin:0}}
+@media(min-width:801px){.hero h1{font-size:clamp(26px,3.3vw,42px)!important}}
+.hero h1{word-spacing:-.35em}body.arabic .hero h1{word-spacing:normal}
+.leaf{margin-bottom:64px}
+.btn,.tab,.utility,.quizopt,.map-node,.navlinks button,.nav-arrow{transition:transform .45s cubic-bezier(.2,.9,.25,1.4),box-shadow .45s,border-color .3s,background-color .3s}
+.btn,.tab,.quizopt{position:relative;overflow:hidden}
+.btn:after,.tab:after,.quizopt:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-130%)}
+.btn.shine:after,.tab.shine:after,.quizopt.shine:after{transform:translateX(130%);transition:transform .75s ease}
+@media(hover:hover){.btn:hover,.tab:hover,.utility:hover,.map-node:hover,.navlinks button:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(126,90,170,.28)}}
+.btn:active,.tab:active,.utility:active,.quizopt:active,.map-node:active,.navlinks button:active,.nav-arrow:active{transform:scale(.94);transition-duration:.08s}
+.btn.on{background:linear-gradient(120deg,#d8a5c2,#b9a8dc);color:#30243b}
+.btn:disabled{opacity:.4;transform:none;box-shadow:none}
+@media(prefers-reduced-motion:reduce){.btn,.tab,.utility,.quizopt,.map-node,.navlinks button{transition:none!important;transform:none!important}.btn:after,.tab:after,.quizopt:after{display:none}}
+#dna3d canvas{position:relative}
+#dna3d:before{content:"";position:absolute;inset:6%;border-radius:50%;background:radial-gradient(circle,var(--dna-glow,#bd83a9),transparent 68%);opacity:.22;animation:halo 6s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.12);opacity:.38}}
+@media(prefers-reduced-motion:reduce){#dna3d:before{animation:none}}
+</style>
 </head>
 <body>
 <div class="ambient-particles" id="ambientParticles" aria-hidden="true"></div><div id="genevaCursor" aria-hidden="true"></div><div id="genevaLoader" aria-hidden="true"><div><div class="loader-orbit"></div><p style="font:9px var(--pixel);margin-top:18px;color:var(--muted)">GENEVA</p></div></div>
@@ -169,7 +190,7 @@ body.arabic .note{text-align:right}
 <div class="nav-scroller" id="navScroller"><button class="nav-arrow" type="button" aria-label="Scroll sections left" title="Scroll left" onclick="scrollNav(-1)">‹</button><div class="navlinks" id="navlinks"><button onclick="show('home')" data-en="Home" data-ar="الرئيسية">Home</button><button onclick="show('learn')" data-en="Explore" data-ar="استكشف">Explore</button><button onclick="show('structure')" data-en="Structure atlas" data-ar="أطلس البنية">Structure atlas</button><button onclick="show('quantum')" data-en="Quantum + genetics" data-ar="الكم + الوراثة">Quantum + genetics</button><button onclick="show('field')" data-en="Field notes" data-ar="دفتر الملاحظات">Field notes</button><button onclick="show('lab')">Quantum lab</button><button onclick="show('bridge')">Applications</button><button onclick="show('map')">Knowledge map</button><button onclick="show('glossary')">Glossary</button><button onclick="show('observatory')">Observatory</button><button onclick="show('certificate')">Certificate</button></div><button class="nav-arrow" type="button" aria-label="Scroll sections right" title="Scroll right" onclick="scrollNav(1)">›</button></div>
 <div style="display:flex;gap:7px;align-items:center"><button class="utility" onclick="toggleLang()" id="langBtn">عربي</button><button class="utility" onclick="toggleTheme()" id="themeBtn">☾</button><button class="utility menu" aria-label="Toggle section navigation" onclick="toggleNavMenu()">☰</button></div></nav>
 <main>
-<section class="view active" id="home"><div class="hero"><div><div class="eyebrow">A living atlas of curious questions · 001</div><h1>WHERE <em>GENETICS</em><br>MEETS THE<br>QUANTUM WORLD.</h1><p class="lead">A beginner-friendly journey into genetic information, molecular structures, and the emerging ways quantum computers might help us study biology.</p><div class="actions"><button class="btn primary" onclick="show('learn')">Begin exploring ↗</button><button class="btn" onclick="show('structure')">Open structure atlas</button></div><p class="micro" style="margin-top:24px">NOT A SHORTCUT TO ANSWERS. A BETTER WAY TO ASK.</p></div><div class="orb-wrap"><div class="orbit"><i></i></div><div class="orb"></div></div></div>
+<section class="view active" id="home"><div class="hero"><div><div class="eyebrow">A living atlas of curious questions · 001</div><h1>WHERE <em>GENETICS</em><br>MEETS THE<br>QUANTUM WORLD.</h1><p class="lead">A beginner-friendly journey into genetic information, molecular structures, and the emerging ways quantum computers might help us study biology.</p><div class="actions"><button class="btn primary" onclick="show('learn')">Begin exploring ↗</button><button class="btn" onclick="show('structure')">Open structure atlas</button></div><p class="micro" style="margin-top:24px">NOT A SHORTCUT TO ANSWERS. A BETTER WAY TO ASK.</p></div><div class="orb-wrap" id="dna3d" role="img" aria-label="Rotating glass DNA double helix"><div class="orb"></div></div></div>
 <div class="section-head"><div class="eyebrow">Choose your pathway</div><h2>THREE DOORS. ONE BIG SUBJECT.</h2></div><div class="cards">
 <div class="card" onclick="show('learn')"><div class="num">01 / FOUNDATIONS</div><h3>Start with genetics</h3><p>Build your understanding from cells and chromosomes to DNA, RNA, genes and proteins.</p><button>Enter pathway →</button></div>
 <div class="card" onclick="show('structure')"><div class="num">02 / STRUCTURE EXPLORER</div><h3>Zoom into life</h3><p>Click the parts of chromosomes and nucleic acids to explore what they do.</p><button>Explore structures →</button></div>
@@ -184,7 +205,7 @@ body.arabic .note{text-align:right}
 <div class="card"><div class="num">CHECKPOINT</div><h3>Quick knowledge check</h3><p>Test your understanding before moving into the structure atlas.</p><button onclick="show('quiz')">Take the mini quiz →</button></div></div></section>
 <section class="view" id="structure"><div class="section-head"><div class="eyebrow">Pathway 02 · Interactive structure atlas</div><h2>ZOOM INTO THE BUILDING BLOCKS.</h2><p>Select a hotspot on the illustration. The information panel updates as you move from chromosome to molecule to nucleotide.</p></div>
 <div class="panel"><div class="crumb" id="crumb">CHROMOSOME ATLAS / OVERVIEW</div><div class="two"><div><div class="diagram" id="diagram"></div><div class="toolbar"><button class="btn" onclick="atlasBack()">← Back</button><button class="btn" onclick="renderAtlas('chromosome')">Reset view</button></div></div><div class="details" id="details"><span class="tag">INTERACTIVE</span><h3>Chromosome</h3><p>A chromosome is a long DNA molecule packaged with proteins. When duplicated before cell division, it consists of two sister chromatids joined at the centromere.</p><p>Choose a labelled region to investigate it.</p></div></div></div>
-<div class="section-head" style="margin-top:34px"><div class="eyebrow">Next layer</div><h2>CHROMATIN → DNA OR RNA</h2><p>Chromatin is DNA associated with proteins. DNA and RNA are both nucleic acids, but they differ in sugar, bases, usual structure and biological roles.</p></div><div class="cards"><div class="card" onclick="renderAtlas('chromatin');show('structure')"><div class="num">PACKAGING</div><h3>Chromatin</h3><p>Explore DNA wrapping around histone proteins and the organisation of chromatin.</p></div><div class="card" onclick="renderAtlas('dna');show('structure')"><div class="num">MOLECULE 01</div><h3>DNA pathway</h3><p>Double helix, backbone, nucleotides, base pairs and hydrogen bonds.</p></div><div class="card" onclick="renderAtlas('rna');show('structure')"><div class="num">MOLECULE 02</div><h3>RNA pathway</h3><p>RNA strands, ribose, uracil, folding and different RNA types.</p></div></div></section>
+<div class="section-head" style="margin-top:34px"><div class="eyebrow">Next layer</div><h2>DNA AND RNA UP CLOSE</h2><p>Chromatin is DNA associated with proteins. DNA and RNA are both nucleic acids, but they differ in sugar, bases, usual structure and biological roles.</p></div><div class="cards"><div class="card" onclick="renderAtlas('chromatin');show('structure')"><div class="num">PACKAGING</div><h3>Chromatin</h3><p>Explore DNA wrapping around histone proteins and the organisation of chromatin.</p></div><div class="card" onclick="renderAtlas('dna');show('structure')"><div class="num">MOLECULE 01</div><h3>DNA pathway</h3><p>Double helix, backbone, nucleotides, base pairs and hydrogen bonds.</p></div><div class="card" onclick="renderAtlas('rna');show('structure')"><div class="num">MOLECULE 02</div><h3>RNA pathway</h3><p>RNA strands, ribose, uracil, folding and different RNA types.</p></div></div></section>
 <section class="view" id="quantum"><div class="section-head"><div class="eyebrow">Pathway 03 · Quantum frontier</div><h2>COMPUTING, BUT DIFFERENT.</h2><p>Quantum computers use quantum states to process information. They are not simply faster versions of ordinary computers, and they are not currently replacing classical genomics tools.</p></div>
 <div class="two"><div class="panel"><span class="tag">CLASSICAL BIT</span><h3>0 or 1</h3><p class="lesson">A classical bit stores one of two values: 0 or 1. Ordinary computers process information using bits and logic gates.</p><div style="font:40px var(--mono);text-align:center;padding:25px">0　1　0　0　1</div></div><div class="panel"><span class="tag">QUBIT</span><h3>A quantum state</h3><p class="lesson">A qubit can be prepared in a superposition of the states labelled |0⟩ and |1⟩. Measurement gives a classical outcome, with probabilities determined by its state.</p><div style="font:34px var(--mono);text-align:center;padding:25px;color:var(--pink)">α|0⟩ + β|1⟩</div></div></div>
 <div class="section-head"><h2>WHERE COULD THEY CONNECT?</h2></div><div class="cards"><div class="card"><div class="num">POSSIBLE RESEARCH AREA</div><h3>Molecular simulation</h3><p>Quantum computers may eventually help model certain quantum-mechanical properties of molecules. Useful, scalable applications remain a research challenge.</p></div><div class="card"><div class="num">POSSIBLE RESEARCH AREA</div><h3>Optimisation</h3><p>Some research explores quantum approaches to optimisation problems, including problems inspired by biological data. Advantage is not guaranteed.</p></div><div class="card"><div class="num">POSSIBLE RESEARCH AREA</div><h3>Machine learning</h3><p>Quantum machine-learning methods are being studied, but practical benefits for real genomic datasets are still uncertain.</p></div></div>
@@ -249,7 +270,7 @@ function scrollNav(direction){const el=$('#navlinks');if(el)el.scrollBy({left:di
 function toggleNavMenu(){const el=$('#navScroller');if(el)el.classList.toggle('open')}
 function show(id){const target=document.getElementById(id);if(!target||!target.classList.contains('view')){console.warn('GENEVA: unknown view',id);return}const loader=$('#genevaLoader');if(loader){loader.classList.add('show');setTimeout(()=>loader.classList.remove('show'),260)}document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));target.classList.add('active');$('#navScroller')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});if(id==='quiz')renderQuiz();if(id==='challenge')drawChallenge();if(id==='glossary')renderGlossary();if(id==='structure'&&!$('#diagram')?.innerHTML)renderAtlas('chromosome');if(typeof markVisited==='function')markVisited(id)}
 function toggleTheme(){theme=theme==='light'?'dark':'light';document.documentElement.dataset.theme=theme;$('#themeBtn').textContent=theme==='light'?'☾':'☀'}
-const arText = {"A living atlas of curious questions · 001": "أطلس حيّ للأسئلة الفضولية · ٠٠١", "WHERE": "أين", "GENETICS": "علم الوراثة", "MEETS THE": "يلتقي بـ", "QUANTUM WORLD.": "عالم الكم.", "A beginner-friendly journey into genetic information, molecular structures, and the emerging ways quantum computers might help us study biology.": "رحلة مبسّطة إلى المعلومات الوراثية والتراكيب الجزيئية والطرق الناشئة التي قد تساعدنا بها الحواسيب الكمومية في دراسة علم الأحياء.", "Begin exploring ↗": "ابدأ الاستكشاف ↗", "Open structure atlas": "افتح أطلس التراكيب", "NOT A SHORTCUT TO ANSWERS. A BETTER WAY TO ASK.": "ليس طريقًا مختصرًا للإجابات، بل طريقة أفضل لطرح الأسئلة.", "Choose your pathway": "اختر مسارك", "THREE DOORS. ONE BIG SUBJECT.": "ثلاثة أبواب، وموضوع واحد كبير.", "01 / FOUNDATIONS": "٠١ / الأساسيات", "Start with genetics": "ابدأ بعلم الوراثة", "Build your understanding from cells and chromosomes to DNA, RNA, genes and proteins.": "ابنِ فهمك انطلاقًا من الخلايا والكروموسومات وصولًا إلى الحمض النووي DNA وRNA والجينات والبروتينات.", "Enter pathway →": "ادخل المسار →", "02 / STRUCTURE EXPLORER": "٠٢ / مستكشف التراكيب", "Zoom into life": "تعمّق في تفاصيل الحياة", "Click the parts of chromosomes and nucleic acids to explore what they do.": "اضغط على أجزاء الكروموسومات والأحماض النووية لاستكشاف وظائفها.", "Explore structures →": "استكشف التراكيب →", "03 / QUANTUM FRONTIER": "٠٣ / آفاق الكم", "Meet quantum computing": "تعرّف إلى الحوسبة الكمومية", "Learn what qubits are and where quantum methods may connect with genetics.": "تعرّف إلى الكيوبتات والطرق التي قد تربط الحوسبة الكمومية بعلم الوراثة.", "Enter the frontier →": "ادخل إلى آفاق الكم →", "Pathway 01 · Foundations": "المسار ٠١ · الأساسيات", "FIRST, THE LANGUAGE OF LIFE.": "أولًا، لغة الحياة.", "Start with the big picture. Each card opens a short lesson. You do not need prior knowledge.": "ابدأ بالصورة العامة. تفتح كل بطاقة درسًا قصيرًا، ولا تحتاج إلى معرفة مسبقة.", "LESSON 01": "الدرس ٠١", "What is genetics?": "ما علم الوراثة؟", "Genetics is the study of genes, heredity and variation — how biological information is passed on and how differences arise.": "علم الوراثة هو دراسة الجينات والوراثة والتنوّع؛ أي كيفية انتقال المعلومات الحيوية وظهور الاختلافات.", "Heredity": "الوراثة", "Variation": "التنوّع", "LESSON 02": "الدرس ٠٢", "From cell to chromosome": "من الخلية إلى الكروموسوم", "In human cells, most DNA is stored in the nucleus. DNA wraps around proteins and is organised into chromatin and chromosomes.": "في الخلايا البشرية، يُخزَّن معظم الحمض النووي داخل النواة. يلتف DNA حول البروتينات وينتظم في صورة كروماتين وكروموسومات.", "Cell": "خلية", "Chromatin": "الكروماتين", "LESSON 03": "الدرس ٠٣", "Genes and genomes": "الجينات والجينومات", "A gene is a DNA sequence that contributes to a functional product, often a protein or functional RNA. A genome is an organism's complete genetic material.": "الجين هو تسلسل من DNA يساهم في إنتاج ناتج وظيفي، غالبًا بروتين أو RNA وظيفي. أمّا الجينوم فهو المادة الوراثية الكاملة للكائن الحي.", "DNA sequence": "تسلسل DNA", "Genome": "الجينوم", "LESSON 04": "الدرس ٠٤", "DNA → RNA → protein": "DNA ← RNA ← بروتين", "Many genes are expressed through transcription (DNA to RNA) and, for protein-coding genes, translation (mRNA to protein).": "يُعبَّر عن كثير من الجينات عبر النسخ (من DNA إلى RNA)، ثم الترجمة في الجينات المشفّرة للبروتين (من mRNA إلى بروتين).", "Transcription": "النسخ", "Translation": "الترجمة", "LESSON 05": "الدرس ٠٥", "Why compute genetics?": "لماذا نستخدم الحوسبة في علم الوراثة؟", "Genomics produces large, complex datasets. Classical computers already help analyse sequences, compare variants and model biological systems.": "ينتج علم الجينوم مجموعات بيانات ضخمة ومعقّدة. وتساعد الحواسيب التقليدية بالفعل في تحليل التسلسلات ومقارنة المتغيرات ونمذجة الأنظمة الحيوية.", "Bioinformatics": "المعلوماتية الحيوية", "CHECKPOINT": "اختبر معرفتك", "Quick knowledge check": "اختبار سريع للمعرفة", "Test your understanding before moving into the structure atlas.": "اختبر فهمك قبل الانتقال إلى أطلس التراكيب.", "Take the mini quiz →": "ابدأ الاختبار القصير →", "Pathway 02 · Interactive structure atlas": "المسار ٠٢ · أطلس التراكيب التفاعلي", "ZOOM INTO THE BUILDING BLOCKS.": "تعمّق في الوحدات الأساسية.", "Select a hotspot on the illustration. The information panel updates as you move from chromosome to molecule to nucleotide.": "اختر نقطة تفاعلية في الرسم. ستتحدّث لوحة المعلومات أثناء انتقالك من الكروموسوم إلى الجزيء ثم النيوكليوتيد.", "CHROMOSOME ATLAS / OVERVIEW": "أطلس الكروموسوم / نظرة عامة", "← Back": "رجوع →", "Reset view": "إعادة ضبط العرض", "INTERACTIVE": "تفاعلي", "Chromosome": "كروموسوم", "A chromosome is a long DNA molecule packaged with proteins. When duplicated before cell division, it consists of two sister chromatids joined at the centromere.": "الكروموسوم جزيء طويل من DNA ملتفّ مع بروتينات. بعد تضاعفه وقبل انقسام الخلية، يتكوّن من كروماتيدين شقيقين متصلين عند السنترومير.", "Choose a labelled region to investigate it.": "اختر منطقة محددة لاستكشافها.", "Next layer": "الطبقة التالية", "CHROMATIN → DNA OR RNA": "الكروماتين ← DNA أو RNA", "Chromatin is DNA associated with proteins. DNA and RNA are both nucleic acids, but they differ in sugar, bases, usual structure and biological roles.": "الكروماتين هو DNA مرتبط ببروتينات. ويُعد كل من DNA وRNA حمضًا نوويًا، لكنهما يختلفان في السكر والقواعد والتركيب المعتاد والأدوار الحيوية.", "PACKAGING": "التغليف", "Explore DNA wrapping around histone proteins and the organisation of chromatin.": "استكشف التفاف DNA حول بروتينات الهستون وتنظيم الكروماتين.", "MOLECULE 01": "الجزيء ٠١", "DNA pathway": "مسار DNA", "Double helix, backbone, nucleotides, base pairs and hydrogen bonds.": "اللولب المزدوج، والعمود الفقري، والنيوكليوتيدات، وأزواج القواعد، والروابط الهيدروجينية.", "MOLECULE 02": "الجزيء ٠٢", "RNA pathway": "مسار RNA", "RNA strands, ribose, uracil, folding and different RNA types.": "سلاسل RNA، والريبوز، واليوراسيل، والطيّ، وأنواع RNA المختلفة.", "Pathway 03 · Quantum frontier": "المسار ٠٣ · آفاق الكم", "COMPUTING, BUT DIFFERENT.": "حوسبة، ولكن بطريقة مختلفة.", "CLASSICAL BIT": "بت تقليدي", "0 or 1": "٠ أو ١", "A classical bit stores one of two values: 0 or 1. Ordinary computers process information using bits and logic gates.": "يخزّن البت التقليدي إحدى قيمتين: ٠ أو ١. وتعالج الحواسيب العادية المعلومات باستخدام البتات والبوابات المنطقية.", "QUBIT": "كيوبت", "A quantum state": "حالة كمومية", "A qubit can be prepared in a superposition of the states labelled |0⟩ and |1⟩. Measurement gives a classical outcome, with probabilities determined by its state.": "يمكن إعداد الكيوبت في حالة تراكب من الحالتين |0⟩ و|1⟩. وعند القياس نحصل على نتيجة تقليدية، باحتمالات تحددها حالته.", "WHERE COULD THEY CONNECT?": "أين يمكن أن يلتقيا؟", "POSSIBLE RESEARCH AREA": "مجال بحث محتمل", "Molecular simulation": "محاكاة الجزيئات", "Quantum computers may eventually help model certain quantum-mechanical properties of molecules. Useful, scalable applications remain a research challenge.": "قد تساعد الحواسيب الكمومية مستقبلًا في نمذجة بعض الخصائص الميكانيكية الكمومية للجزيئات. لكن تطوير تطبيقات مفيدة وقابلة للتوسّع ما زال تحديًا بحثيًا.", "Optimisation": "التحسين الأمثل", "Some research explores quantum approaches to optimisation problems, including problems inspired by biological data. Advantage is not guaranteed.": "تبحث بعض الدراسات في استخدام الأساليب الكمومية لمسائل التحسين، ومنها مسائل مستوحاة من البيانات الحيوية. لكن التفوق ليس مضمونًا.", "Machine learning": "تعلّم الآلة", "Quantum machine-learning methods are being studied, but practical benefits for real genomic datasets are still uncertain.": "تُدرس أساليب تعلّم الآلة الكمومي، لكن فوائدها العملية لمجموعات بيانات الجينوم الحقيقية لا تزال غير مؤكدة.", "Reality check: what quantum computers cannot do (today)": "لنكن واقعيين: ما الذي لا تستطيع الحواسيب الكمومية فعله اليوم؟", "They cannot instantly read a person's genome, magically decode DNA, or routinely outperform classical computers in genetics. Current quantum hardware is limited by noise, scale and error rates.": "لا تستطيع قراءة جينوم شخص فورًا، أو فك شفرة DNA بطريقة سحرية، أو التفوق باستمرار على الحواسيب التقليدية في علم الوراثة. فما زالت الأجهزة الكمومية الحالية محدودة بسبب الضوضاء والحجم ومعدلات الخطأ.", "Checkpoint · 5 questions": "اختبر معرفتك · ٥ أسئلة", "WHAT HAVE YOU DISCOVERED?": "ماذا اكتشفت؟", "Personal collection": "مجموعتك الشخصية", "FIELD NOTES.": "دفتر الملاحظات.", "Small discoveries, research notes and hidden messages you have found along the way.": "اكتشافات صغيرة وملاحظات بحثية ورسائل مخفية عثرت عليها خلال رحلتك.", "Hidden discoveries": "اكتشافات مخفية", "Your discoveries will appear here. Keep exploring.": "ستظهر اكتشافاتك هنا. واصل الاستكشاف.", "CREATOR'S ARCHIVE · RARE DISCOVERY": "أرشيف المنشئة · اكتشاف نادر", "A note from the creator": "رسالة من المنشئة", "A personal message, hidden for whoever explores far enough.": "رسالة شخصية مخفية لمن يواصل الاستكشاف.", "Open my note": "افتح رسالتي", "Advanced research interface": "واجهة البحث المتقدمة", "EXPERT MODE.": "وضع الخبراء.", "A deeper layer for readers ready for more technical explanations. This is an educational access gate, not real security.": "طبقة أعمق للقرّاء المستعدين لشروحات تقنية أكثر. بوابة الدخول هذه تعليمية وليست وسيلة حماية حقيقية.", "01 / MOLECULAR GENETICS": "٠١ / علم الوراثة الجزيئي", "Regulation & expression": "التنظيم والتعبير الجيني", "Promoters, enhancers, transcription factors, splicing, epigenetic regulation and non-coding RNA.": "المحفزات والمعززات وعوامل النسخ والتضفير والتنظيم فوق الجيني وRNA غير المشفّر.", "02 / MOLECULAR STRUCTURE": "٠٢ / التركيب الجزيئي", "Nucleic acid chemistry": "كيمياء الأحماض النووية", "Phosphodiester bonds, polarity, base stacking, hydrogen bonding, conformations and molecular interactions.": "روابط الفوسفوديستر والقطبية وتراص القواعد والروابط الهيدروجينية والأشكال والتفاعلات الجزيئية.", "03 / COMPUTATIONAL GENETICS": "٠٣ / علم الوراثة الحاسوبي", "Genomics & algorithms": "علم الجينوم والخوارزميات", "Sequence alignment, variant calling, reference genomes, population genetics and multi-omics.": "محاذاة التسلسلات وتحديد المتغيرات والجينومات المرجعية وعلم وراثة السكان وتحليل البيانات متعددة الأوميكس.", "04 / QUANTUM COMPUTING": "٠٤ / الحوسبة الكمومية", "Qubits & circuits": "الكيوبتات والدوائر", "State vectors, gates, measurement, entanglement, circuits, noise and error correction.": "متجهات الحالة والبوابات والقياس والتشابك والدوائر والضوضاء وتصحيح الأخطاء.", "05 / RESEARCH FRONTIER": "٠٥ / آفاق البحث", "Quantum + genetics": "الكم + علم الوراثة", "Quantum machine learning, molecular simulation and careful evaluation of proposed applications.": "تعلّم الآلة الكمومي ومحاكاة الجزيئات والتقييم الدقيق للتطبيقات المقترحة.", "06 / RESEARCH LITERACY": "٠٦ / الثقافة البحثية", "Read a paper": "اقرأ ورقة بحثية", "Separate a paper's question, method, evidence, limitations and claims. A promising result is not the same as clinical use.": "ميّز بين سؤال الورقة البحثية ومنهجها وأدلتها وحدودها وادعاءاتها. فالنتيجة الواعدة لا تعني أنها مستخدمة سريريًا.", "GENEVA · AN INTERACTIVE LEARNING EXPERIMENT": "GENEVA · تجربة تعليمية تفاعلية", "Curiosity is the first instrument.": "الفضول هو الأداة الأولى.", "Field notes": "دفتر الملاحظات", "p arm": "الذراع p", "q arm": "الذراع q", "centromere": "السنترومير", "telomeres": "التيلوميرات", "sister": "كروماتيدات", "chromatids": "شقيقة", "kinetochores": "الكينيتوكورات", "spindle microtubules": "الأنابيب الدقيقة للمغزل", "backbone": "العمود الفقري", "H-bonds": "روابط هيدروجينية", "folding": "الطيّ", "deoxyribose": "ديوكسي ريبوز", "ribose": "الريبوز", "DNA + histone proteins": "DNA + بروتينات الهستون", "nucleosome packaging": "تغليف النيوكليوسومات", "CHROMOSOME / CENTROMERE / KINETOCHORE": "الكروموسوم / السنترومير / الكينيتوكور", "STRUCTURE NOTE": "ملاحظة عن التركيب", "Explore this component": "استكشف هذا الجزء", "Select another hotspot to continue exploring.": "اختر نقطة تفاعلية أخرى لمتابعة الاستكشاف.", "DNA ATLAS / SELECT A HOTSPOT": "أطلس DNA / اختر نقطة تفاعلية", "RNA ATLAS / SELECT A HOTSPOT": "أطلس RNA / اختر نقطة تفاعلية", "CHROMOSOME ATLAS / SELECT A HOTSPOT": "أطلس الكروموسوم / اختر نقطة تفاعلية", "CHROMATIN ATLAS / SELECT A HOTSPOT": "أطلس الكروماتين / اختر نقطة تفاعلية", "Backbone": "العمود الفقري", "Deoxyribose": "ديوكسي ريبوز", "Ribose": "الريبوز", "Phosphate": "الفوسفات", "Bases": "القواعد", "Base pairing": "اقتران القواعد", "Hydrogen bonds": "الروابط الهيدروجينية", "RNA types": "أنواع RNA", "Explore structures": "استكشف التراكيب", "You explored": "استكشفتَ", "QUESTION": "السؤال", "Correct.": "صحيح.", "Well done.": "أحسنت.", "Not quite.": "ليس تمامًا.", "See result": "اعرض النتيجة", "Next question →": "السؤال التالي ←", "Try again": "حاول مجددًا", "Home": "الرئيسية", "Explore": "استكشف", "Structure atlas": "أطلس التراكيب", "Quantum computers use quantum states to process information. They are not simply faster versions of ordinary computers, and they are not currently replacing classical genomics tools.": "تستخدم الحواسيب الكمومية الحالات الكمومية لمعالجة المعلومات. وهي ليست مجرد نسخ أسرع من الحواسيب العادية، ولا تحل حاليًا محل أدوات علم الجينوم التقليدية.", "They cannot instantly read a person's genome, magically decode DNA, or routinely outperform classical computers in genetics. Current quantum hardware is limited by noise, scale and error correction. Classical computing remains essential.": "لا تستطيع قراءة جينوم شخص فورًا، أو فك شفرة DNA بطريقة سحرية، أو التفوق باستمرار على الحواسيب التقليدية في علم الوراثة. ما زالت الأجهزة الكمومية الحالية محدودة بسبب الضوضاء والحجم وتصحيح الأخطاء، وتبقى الحوسبة التقليدية ضرورية.", "FIELD NOTES": "دفتر الملاحظات"};
+const arText = {"A living atlas of curious questions · 001": "أطلس حيّ للأسئلة الفضولية · ٠٠١", "WHERE": "أين", "GENETICS": "علم الوراثة", "MEETS THE": "يلتقي بـ", "QUANTUM WORLD.": "عالم الكم.", "A beginner-friendly journey into genetic information, molecular structures, and the emerging ways quantum computers might help us study biology.": "رحلة مبسّطة إلى المعلومات الوراثية والتراكيب الجزيئية والطرق الناشئة التي قد تساعدنا بها الحواسيب الكمومية في دراسة علم الأحياء.", "Begin exploring ↗": "ابدأ الاستكشاف ↗", "Open structure atlas": "افتح أطلس التراكيب", "NOT A SHORTCUT TO ANSWERS. A BETTER WAY TO ASK.": "ليس طريقًا مختصرًا للإجابات، بل طريقة أفضل لطرح الأسئلة.", "Choose your pathway": "اختر مسارك", "THREE DOORS. ONE BIG SUBJECT.": "ثلاثة أبواب، وموضوع واحد كبير.", "01 / FOUNDATIONS": "٠١ / الأساسيات", "Start with genetics": "ابدأ بعلم الوراثة", "Build your understanding from cells and chromosomes to DNA, RNA, genes and proteins.": "ابنِ فهمك انطلاقًا من الخلايا والكروموسومات وصولًا إلى الحمض النووي DNA وRNA والجينات والبروتينات.", "Enter pathway →": "ادخل المسار →", "02 / STRUCTURE EXPLORER": "٠٢ / مستكشف التراكيب", "Zoom into life": "تعمّق في تفاصيل الحياة", "Click the parts of chromosomes and nucleic acids to explore what they do.": "اضغط على أجزاء الكروموسومات والأحماض النووية لاستكشاف وظائفها.", "Explore structures →": "استكشف التراكيب →", "03 / QUANTUM FRONTIER": "٠٣ / آفاق الكم", "Meet quantum computing": "تعرّف إلى الحوسبة الكمومية", "Learn what qubits are and where quantum methods may connect with genetics.": "تعرّف إلى الكيوبتات والطرق التي قد تربط الحوسبة الكمومية بعلم الوراثة.", "Enter the frontier →": "ادخل إلى آفاق الكم →", "Pathway 01 · Foundations": "المسار ٠١ · الأساسيات", "FIRST, THE LANGUAGE OF LIFE.": "أولًا، لغة الحياة.", "Start with the big picture. Each card opens a short lesson. You do not need prior knowledge.": "ابدأ بالصورة العامة. تفتح كل بطاقة درسًا قصيرًا، ولا تحتاج إلى معرفة مسبقة.", "LESSON 01": "الدرس ٠١", "What is genetics?": "ما علم الوراثة؟", "Genetics is the study of genes, heredity and variation — how biological information is passed on and how differences arise.": "علم الوراثة هو دراسة الجينات والوراثة والتنوّع؛ أي كيفية انتقال المعلومات الحيوية وظهور الاختلافات.", "Heredity": "الوراثة", "Variation": "التنوّع", "LESSON 02": "الدرس ٠٢", "From cell to chromosome": "من الخلية إلى الكروموسوم", "In human cells, most DNA is stored in the nucleus. DNA wraps around proteins and is organised into chromatin and chromosomes.": "في الخلايا البشرية، يُخزَّن معظم الحمض النووي داخل النواة. يلتف DNA حول البروتينات وينتظم في صورة كروماتين وكروموسومات.", "Cell": "خلية", "Chromatin": "الكروماتين", "LESSON 03": "الدرس ٠٣", "Genes and genomes": "الجينات والجينومات", "A gene is a DNA sequence that contributes to a functional product, often a protein or functional RNA. A genome is an organism's complete genetic material.": "الجين هو تسلسل من DNA يساهم في إنتاج ناتج وظيفي، غالبًا بروتين أو RNA وظيفي. أمّا الجينوم فهو المادة الوراثية الكاملة للكائن الحي.", "DNA sequence": "تسلسل DNA", "Genome": "الجينوم", "LESSON 04": "الدرس ٠٤", "DNA → RNA → protein": "DNA ← RNA ← بروتين", "Many genes are expressed through transcription (DNA to RNA) and, for protein-coding genes, translation (mRNA to protein).": "يُعبَّر عن كثير من الجينات عبر النسخ (من DNA إلى RNA)، ثم الترجمة في الجينات المشفّرة للبروتين (من mRNA إلى بروتين).", "Transcription": "النسخ", "Translation": "الترجمة", "LESSON 05": "الدرس ٠٥", "Why compute genetics?": "لماذا نستخدم الحوسبة في علم الوراثة؟", "Genomics produces large, complex datasets. Classical computers already help analyse sequences, compare variants and model biological systems.": "ينتج علم الجينوم مجموعات بيانات ضخمة ومعقّدة. وتساعد الحواسيب التقليدية بالفعل في تحليل التسلسلات ومقارنة المتغيرات ونمذجة الأنظمة الحيوية.", "Bioinformatics": "المعلوماتية الحيوية", "CHECKPOINT": "اختبر معرفتك", "Quick knowledge check": "اختبار سريع للمعرفة", "Test your understanding before moving into the structure atlas.": "اختبر فهمك قبل الانتقال إلى أطلس التراكيب.", "Take the mini quiz →": "ابدأ الاختبار القصير →", "Pathway 02 · Interactive structure atlas": "المسار ٠٢ · أطلس التراكيب التفاعلي", "ZOOM INTO THE BUILDING BLOCKS.": "تعمّق في الوحدات الأساسية.", "Select a hotspot on the illustration. The information panel updates as you move from chromosome to molecule to nucleotide.": "اختر نقطة تفاعلية في الرسم. ستتحدّث لوحة المعلومات أثناء انتقالك من الكروموسوم إلى الجزيء ثم النيوكليوتيد.", "CHROMOSOME ATLAS / OVERVIEW": "أطلس الكروموسوم / نظرة عامة", "← Back": "رجوع →", "Reset view": "إعادة ضبط العرض", "INTERACTIVE": "تفاعلي", "Chromosome": "كروموسوم", "A chromosome is a long DNA molecule packaged with proteins. When duplicated before cell division, it consists of two sister chromatids joined at the centromere.": "الكروموسوم جزيء طويل من DNA ملتفّ مع بروتينات. بعد تضاعفه وقبل انقسام الخلية، يتكوّن من كروماتيدين شقيقين متصلين عند السنترومير.", "Choose a labelled region to investigate it.": "اختر منطقة محددة لاستكشافها.", "Next layer": "الطبقة التالية", "DNA AND RNA UP CLOSE": "الكروماتين ← DNA أو RNA", "Chromatin is DNA associated with proteins. DNA and RNA are both nucleic acids, but they differ in sugar, bases, usual structure and biological roles.": "الكروماتين هو DNA مرتبط ببروتينات. ويُعد كل من DNA وRNA حمضًا نوويًا، لكنهما يختلفان في السكر والقواعد والتركيب المعتاد والأدوار الحيوية.", "PACKAGING": "التغليف", "Explore DNA wrapping around histone proteins and the organisation of chromatin.": "استكشف التفاف DNA حول بروتينات الهستون وتنظيم الكروماتين.", "MOLECULE 01": "الجزيء ٠١", "DNA pathway": "مسار DNA", "Double helix, backbone, nucleotides, base pairs and hydrogen bonds.": "اللولب المزدوج، والعمود الفقري، والنيوكليوتيدات، وأزواج القواعد، والروابط الهيدروجينية.", "MOLECULE 02": "الجزيء ٠٢", "RNA pathway": "مسار RNA", "RNA strands, ribose, uracil, folding and different RNA types.": "سلاسل RNA، والريبوز، واليوراسيل، والطيّ، وأنواع RNA المختلفة.", "Pathway 03 · Quantum frontier": "المسار ٠٣ · آفاق الكم", "COMPUTING, BUT DIFFERENT.": "حوسبة، ولكن بطريقة مختلفة.", "CLASSICAL BIT": "بت تقليدي", "0 or 1": "٠ أو ١", "A classical bit stores one of two values: 0 or 1. Ordinary computers process information using bits and logic gates.": "يخزّن البت التقليدي إحدى قيمتين: ٠ أو ١. وتعالج الحواسيب العادية المعلومات باستخدام البتات والبوابات المنطقية.", "QUBIT": "كيوبت", "A quantum state": "حالة كمومية", "A qubit can be prepared in a superposition of the states labelled |0⟩ and |1⟩. Measurement gives a classical outcome, with probabilities determined by its state.": "يمكن إعداد الكيوبت في حالة تراكب من الحالتين |0⟩ و|1⟩. وعند القياس نحصل على نتيجة تقليدية، باحتمالات تحددها حالته.", "WHERE COULD THEY CONNECT?": "أين يمكن أن يلتقيا؟", "POSSIBLE RESEARCH AREA": "مجال بحث محتمل", "Molecular simulation": "محاكاة الجزيئات", "Quantum computers may eventually help model certain quantum-mechanical properties of molecules. Useful, scalable applications remain a research challenge.": "قد تساعد الحواسيب الكمومية مستقبلًا في نمذجة بعض الخصائص الميكانيكية الكمومية للجزيئات. لكن تطوير تطبيقات مفيدة وقابلة للتوسّع ما زال تحديًا بحثيًا.", "Optimisation": "التحسين الأمثل", "Some research explores quantum approaches to optimisation problems, including problems inspired by biological data. Advantage is not guaranteed.": "تبحث بعض الدراسات في استخدام الأساليب الكمومية لمسائل التحسين، ومنها مسائل مستوحاة من البيانات الحيوية. لكن التفوق ليس مضمونًا.", "Machine learning": "تعلّم الآلة", "Quantum machine-learning methods are being studied, but practical benefits for real genomic datasets are still uncertain.": "تُدرس أساليب تعلّم الآلة الكمومي، لكن فوائدها العملية لمجموعات بيانات الجينوم الحقيقية لا تزال غير مؤكدة.", "Reality check: what quantum computers cannot do (today)": "لنكن واقعيين: ما الذي لا تستطيع الحواسيب الكمومية فعله اليوم؟", "They cannot instantly read a person's genome, magically decode DNA, or routinely outperform classical computers in genetics. Current quantum hardware is limited by noise, scale and error rates.": "لا تستطيع قراءة جينوم شخص فورًا، أو فك شفرة DNA بطريقة سحرية، أو التفوق باستمرار على الحواسيب التقليدية في علم الوراثة. فما زالت الأجهزة الكمومية الحالية محدودة بسبب الضوضاء والحجم ومعدلات الخطأ.", "Checkpoint · 5 questions": "اختبر معرفتك · ٥ أسئلة", "WHAT HAVE YOU DISCOVERED?": "ماذا اكتشفت؟", "Personal collection": "مجموعتك الشخصية", "FIELD NOTES.": "دفتر الملاحظات.", "Small discoveries, research notes and hidden messages you have found along the way.": "اكتشافات صغيرة وملاحظات بحثية ورسائل مخفية عثرت عليها خلال رحلتك.", "Hidden discoveries": "اكتشافات مخفية", "Your discoveries will appear here. Keep exploring.": "ستظهر اكتشافاتك هنا. واصل الاستكشاف.", "CREATOR'S ARCHIVE · RARE DISCOVERY": "أرشيف المنشئة · اكتشاف نادر", "A note from the creator": "رسالة من المنشئة", "A personal message, hidden for whoever explores far enough.": "رسالة شخصية مخفية لمن يواصل الاستكشاف.", "Open my note": "افتح رسالتي", "Advanced research interface": "واجهة البحث المتقدمة", "EXPERT MODE.": "وضع الخبراء.", "A deeper layer for readers ready for more technical explanations. This is an educational access gate, not real security.": "طبقة أعمق للقرّاء المستعدين لشروحات تقنية أكثر. بوابة الدخول هذه تعليمية وليست وسيلة حماية حقيقية.", "01 / MOLECULAR GENETICS": "٠١ / علم الوراثة الجزيئي", "Regulation & expression": "التنظيم والتعبير الجيني", "Promoters, enhancers, transcription factors, splicing, epigenetic regulation and non-coding RNA.": "المحفزات والمعززات وعوامل النسخ والتضفير والتنظيم فوق الجيني وRNA غير المشفّر.", "02 / MOLECULAR STRUCTURE": "٠٢ / التركيب الجزيئي", "Nucleic acid chemistry": "كيمياء الأحماض النووية", "Phosphodiester bonds, polarity, base stacking, hydrogen bonding, conformations and molecular interactions.": "روابط الفوسفوديستر والقطبية وتراص القواعد والروابط الهيدروجينية والأشكال والتفاعلات الجزيئية.", "03 / COMPUTATIONAL GENETICS": "٠٣ / علم الوراثة الحاسوبي", "Genomics & algorithms": "علم الجينوم والخوارزميات", "Sequence alignment, variant calling, reference genomes, population genetics and multi-omics.": "محاذاة التسلسلات وتحديد المتغيرات والجينومات المرجعية وعلم وراثة السكان وتحليل البيانات متعددة الأوميكس.", "04 / QUANTUM COMPUTING": "٠٤ / الحوسبة الكمومية", "Qubits & circuits": "الكيوبتات والدوائر", "State vectors, gates, measurement, entanglement, circuits, noise and error correction.": "متجهات الحالة والبوابات والقياس والتشابك والدوائر والضوضاء وتصحيح الأخطاء.", "05 / RESEARCH FRONTIER": "٠٥ / آفاق البحث", "Quantum + genetics": "الكم + علم الوراثة", "Quantum machine learning, molecular simulation and careful evaluation of proposed applications.": "تعلّم الآلة الكمومي ومحاكاة الجزيئات والتقييم الدقيق للتطبيقات المقترحة.", "06 / RESEARCH LITERACY": "٠٦ / الثقافة البحثية", "Read a paper": "اقرأ ورقة بحثية", "Separate a paper's question, method, evidence, limitations and claims. A promising result is not the same as clinical use.": "ميّز بين سؤال الورقة البحثية ومنهجها وأدلتها وحدودها وادعاءاتها. فالنتيجة الواعدة لا تعني أنها مستخدمة سريريًا.", "GENEVA · AN INTERACTIVE LEARNING EXPERIMENT": "GENEVA · تجربة تعليمية تفاعلية", "Curiosity is the first instrument.": "الفضول هو الأداة الأولى.", "Field notes": "دفتر الملاحظات", "p arm": "الذراع p", "q arm": "الذراع q", "centromere": "السنترومير", "telomeres": "التيلوميرات", "sister": "كروماتيدات", "chromatids": "شقيقة", "kinetochores": "الكينيتوكورات", "spindle microtubules": "الأنابيب الدقيقة للمغزل", "backbone": "العمود الفقري", "H-bonds": "روابط هيدروجينية", "folding": "الطيّ", "deoxyribose": "ديوكسي ريبوز", "ribose": "الريبوز", "DNA + histone proteins": "DNA + بروتينات الهستون", "nucleosome packaging": "تغليف النيوكليوسومات", "CHROMOSOME / CENTROMERE / KINETOCHORE": "الكروموسوم / السنترومير / الكينيتوكور", "STRUCTURE NOTE": "ملاحظة عن التركيب", "Explore this component": "استكشف هذا الجزء", "Select another hotspot to continue exploring.": "اختر نقطة تفاعلية أخرى لمتابعة الاستكشاف.", "DNA ATLAS / SELECT A HOTSPOT": "أطلس DNA / اختر نقطة تفاعلية", "RNA ATLAS / SELECT A HOTSPOT": "أطلس RNA / اختر نقطة تفاعلية", "CHROMOSOME ATLAS / SELECT A HOTSPOT": "أطلس الكروموسوم / اختر نقطة تفاعلية", "CHROMATIN ATLAS / SELECT A HOTSPOT": "أطلس الكروماتين / اختر نقطة تفاعلية", "Backbone": "العمود الفقري", "Deoxyribose": "ديوكسي ريبوز", "Ribose": "الريبوز", "Phosphate": "الفوسفات", "Bases": "القواعد", "Base pairing": "اقتران القواعد", "Hydrogen bonds": "الروابط الهيدروجينية", "RNA types": "أنواع RNA", "Explore structures": "استكشف التراكيب", "You explored": "استكشفتَ", "QUESTION": "السؤال", "Correct.": "صحيح.", "Well done.": "أحسنت.", "Not quite.": "ليس تمامًا.", "See result": "اعرض النتيجة", "Next question →": "السؤال التالي ←", "Try again": "حاول مجددًا", "Home": "الرئيسية", "Explore": "استكشف", "Structure atlas": "أطلس التراكيب", "Quantum computers use quantum states to process information. They are not simply faster versions of ordinary computers, and they are not currently replacing classical genomics tools.": "تستخدم الحواسيب الكمومية الحالات الكمومية لمعالجة المعلومات. وهي ليست مجرد نسخ أسرع من الحواسيب العادية، ولا تحل حاليًا محل أدوات علم الجينوم التقليدية.", "They cannot instantly read a person's genome, magically decode DNA, or routinely outperform classical computers in genetics. Current quantum hardware is limited by noise, scale and error correction. Classical computing remains essential.": "لا تستطيع قراءة جينوم شخص فورًا، أو فك شفرة DNA بطريقة سحرية، أو التفوق باستمرار على الحواسيب التقليدية في علم الوراثة. ما زالت الأجهزة الكمومية الحالية محدودة بسبب الضوضاء والحجم وتصحيح الأخطاء، وتبقى الحوسبة التقليدية ضرورية.", "FIELD NOTES": "دفتر الملاحظات"};
 
 function translateTree(root=document.body){
  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -312,14 +333,20 @@ rrna:['rRNA · الحمض النووي الريبوزي الريبوسومي','�
 ncrna:['RNA غير المشفّر والتنظيمي','لا تشفّر بعض أنواع RNA البروتينات. فمثلًا، تستطيع جزيئات microRNA تنظيم التعبير الجيني عبر التفاعل مع جزيئات RNA الرسول المستهدفة.']
 };
 function svgChrom(){return `<svg viewBox="0 0 420 330" role="img" aria-label="Interactive chromosome diagram"><defs><linearGradient id="chr" x2="1" y2="1"><stop stop-color="#d99dbd"/><stop offset="1" stop-color="#9e8bc9"/></linearGradient></defs><g fill="none" stroke="url(#chr)" stroke-width="28" stroke-linecap="round"><path d="M175 50 C125 95 130 145 190 165 C250 185 260 230 220 280"/><path d="M245 50 C295 95 290 145 230 165 C170 185 160 230 200 280"/></g><g fill="none" stroke="#fff9" stroke-width="2"><path d="M175 50 C125 95 130 145 190 165 C250 185 260 230 220 280"/><path d="M245 50 C295 95 290 145 230 165 C170 185 160 230 200 280"/></g><g class="hot" tabindex="0" onclick="pick('p')" role="button"><circle cx="140" cy="88" r="35" fill="#d99dbd" opacity=".16"/><text x="95" y="48" fill="currentColor" font-size="13">p arm</text></g><g class="hot" tabindex="0" onclick="pick('q')" role="button"><circle cx="220" cy="264" r="38" fill="#b7a4db" opacity=".18"/><text x="265" y="286" fill="currentColor" font-size="13">q arm</text></g><g class="hot" tabindex="0" onclick="pick('centromere')" role="button"><ellipse cx="210" cy="165" rx="37" ry="27" fill="#a9c5b5" opacity=".8"/><text x="255" y="166" fill="currentColor" font-size="12">centromere</text></g><g class="hot" tabindex="0" onclick="pick('telomere')" role="button"><circle cx="175" cy="50" r="13" fill="#e8c78e"/><circle cx="220" cy="280" r="13" fill="#e8c78e"/><text x="275" y="45" fill="currentColor" font-size="12">telomeres</text></g><g class="hot" tabindex="0" onclick="pick('sisters')" role="button"><path d="M110 110 Q60 165 160 230" stroke="transparent" stroke-width="50"/><text x="12" y="205" fill="currentColor" font-size="12">sister</text><text x="12" y="220" fill="currentColor" font-size="12">chromatids</text></g></svg>`}
-function svgMolecule(type){let isD=type==='dna';return `<svg viewBox="0 0 420 300"><g stroke-width="5" fill="none" stroke-linecap="round"><path d="M120 25 C300 65 120 110 300 150 S120 235 300 275" stroke="#d99dbd"/><path d="M300 25 C120 65 300 110 120 150 S300 235 120 275" stroke="#9e8bc9"/></g>${Array.from({length:8},(_,i)=>{let y=35+i*32,x1=155+(i%2)*18,x2=265-(i%2)*18;return `<g class="hot" tabindex="0" onclick="pick('${isD?(i%2?'pairing':'bases'):(i%2?'rnapair':'uracil')}')"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${i%2?'#a9c5b5':'#d6bd91'}" stroke-width="5" stroke-linecap="round"/><circle cx="${x1}" cy="${y}" r="8" fill="#d99dbd"/><circle cx="${x2}" cy="${y}" r="8" fill="#b7a4db"/></g>`}).join('')}<g class="hot" onclick="pick('backbone')"><text x="18" y="145" fill="currentColor" font-size="13">backbone</text></g><g class="hot" onclick="pick(isD?'hydrogen':'strand')"><text x="310" y="145" fill="currentColor" font-size="12">${isD?'H-bonds':'folding'}</text></g><g class="hot" onclick="pick('sugar')"><text x="155" y="294" fill="currentColor" font-size="12">${isD?'deoxyribose':'ribose'}</text></g></svg>`}
-function pick(key){if(key==='centromere'){atlasStack.push('centromere');$('#crumb').textContent=lang==='ar'?'الكروموسوم / السنترومير / الكينيتوكور':'CHROMOSOME / CENTROMERE / KINETOCHORE';$('#diagram').innerHTML=`<svg viewBox="0 0 400 260"><ellipse cx="200" cy="130" rx="70" ry="42" fill="#a9c5b5" opacity=".55" stroke="#7da995" stroke-width="3"/><g fill="#d99dbd" stroke="#fff" stroke-width="2"><circle cx="155" cy="130" r="17"/><circle cx="245" cy="130" r="17"/></g><g stroke="#b7a4db" stroke-width="3" fill="none"><path d="M0 40 L150 115 M0 220 L150 145 M400 40 L250 115 M400 220 L250 145"/></g><text x="145" y="205" fill="currentColor" font-size="13">kinetochores</text><text x="115" y="22" fill="currentColor" font-size="12">spindle microtubules</text></svg>`;setDetail('kinetochore');return}setDetail(key)}
-function setDetail(k){let d=(lang==='ar'?infoAr[k]:info[k])|| (lang==='ar'?['استكشف هذا الجزء','اختر نقطة تفاعلية أخرى لمتابعة الاستكشاف.']:['Explore this component','Select another hotspot to continue exploring.']);let label=lang==='ar'?'ملاحظة عن التركيب':'STRUCTURE NOTE';let open=lang==='ar'?'افتح مكوّنات':'Open';let cont=lang==='ar'?'تابع إلى DNA →':'Continue to DNA →';$('#details').innerHTML=`<span class="tag">${label}</span><h3>${d[0]}</h3><p>${d[1]}</p>${k==='dna'||k==='rna'?`<button class="btn" onclick="renderAtlas('${k}')">${open} ${k.toUpperCase()} →</button>`:''}${k==='chromatin'?`<button class="btn" onclick="renderAtlas('dna')">${cont}</button>`:''}${k==='kinetochore'?`<p class="micro">${lang==='ar'?'انقسام الخلية / ارتباط المغزل':'CELL DIVISION / SPINDLE ATTACHMENT'}</p>`:''}`;discover(k==='centromere'?2:3,`${lang==='ar'?'استكشفتَ':'You explored'} ${d[0]}.`)}
-function renderAtlas(type){atlasStack=[type];$('#crumb').textContent=lang==='ar'?({'chromosome':'أطلس الكروموسوم / اختر نقطة تفاعلية','dna':'أطلس DNA / اختر نقطة تفاعلية','rna':'أطلس RNA / اختر نقطة تفاعلية','chromatin':'أطلس الكروماتين / اختر نقطة تفاعلية'}[type]||'أطلس التراكيب'):type.toUpperCase()+' ATLAS / SELECT A HOTSPOT';let html=type==='chromosome'?svgChrom():type==='dna'||type==='rna'?svgMolecule(type):type==='chromatin'?`<svg viewBox="0 0 420 270"><path d="M40 135 C80 30 140 240 190 135 S300 30 380 135" stroke="#d99dbd" stroke-width="8" fill="none"/><g fill="#b7a4db" stroke="#8e79b4" stroke-width="2">${[70,145,220,295,360].map((x,i)=>`<circle cx="${x}" cy="${i%2?95:175}" r="27" class="hot" onclick="pick('chromatin')"/>`).join('')}</g><text x="130" y="25" fill="currentColor">DNA + histone proteins</text><text x="155" y="250" fill="currentColor">nucleosome packaging</text></svg>`:svgChrom();$('#diagram').innerHTML=html;$('#diagram').querySelectorAll('.hot[onclick]').forEach(el=>{el.setAttribute('tabindex','0');el.setAttribute('role','button');if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.textContent.trim()||'Explore structure component')});if(type==='dna'||type==='rna'){setDetail(type);$('#details').innerHTML+=`<div class="toolbar"><button class="btn" onclick="pick('backbone')">Backbone</button><button class="btn" onclick="pick('sugar')">${type==='dna'?'Deoxyribose':'Ribose'}</button><button class="btn" onclick="pick('phosphate')">Phosphate</button><button class="btn" onclick="pick('${type==='dna'?'bases':'uracil'}')">Bases</button><button class="btn" onclick="pick('${type==='dna'?'pairing':'rnapair'}')">Base pairing</button>${type==='dna'?'<button class="btn" onclick="pick(\'hydrogen\')">Hydrogen bonds</button>':'<button class="btn" onclick="pick(\'mrna\')">RNA types</button>'}</div>`}else setDetail(type)}
-function atlasBack(){renderAtlas('chromosome')}
+function svgMolecule(type){let isD=type==='dna';return `<svg viewBox="0 0 420 300"><g stroke-width="5" fill="none" stroke-linecap="round"><path d="M120 25 C300 65 120 110 300 150 S120 235 300 275" stroke="#d99dbd"/>${isD?'<path d="M300 25 C120 65 300 110 120 150 S300 235 120 275" stroke="#9e8bc9"/>':''}</g>${Array.from({length:8},(_,i)=>{let y=35+i*32,x1=155+(i%2)*18,x2=isD?265-(i%2)*18:215;return `<g class="hot" tabindex="0" onclick="pick('${isD?(i%2?'pairing':'bases'):(i%2?'rnapair':'uracil')}')"><line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${i%2?'#a9c5b5':'#d6bd91'}" stroke-width="5" stroke-linecap="round"/><circle cx="${x1}" cy="${y}" r="8" fill="#d99dbd"/>${isD?`<circle cx="${x2}" cy="${y}" r="8" fill="#b7a4db"/>`:''}</g>`}).join('')}<g class="hot" onclick="pick('backbone')"><text x="18" y="145" fill="currentColor" font-size="13">backbone</text></g><g class="hot" onclick="pick(isD?'hydrogen':'strand')"><text x="310" y="145" fill="currentColor" font-size="12">${isD?'H-bonds':'folding'}</text></g><g class="hot" onclick="pick('sugar')"><text x="155" y="294" fill="currentColor" font-size="12">${isD?'deoxyribose':'ribose'}</text></g></svg>`}
+function drawPick(key){if(key==='centromere'){$('#crumb').textContent=lang==='ar'?'الكروموسوم / السنترومير / الكينيتوكور':'CHROMOSOME / CENTROMERE / KINETOCHORE';$('#diagram').innerHTML=`<svg viewBox="0 0 400 260"><ellipse cx="200" cy="130" rx="70" ry="42" fill="#a9c5b5" opacity=".55" stroke="#7da995" stroke-width="3"/><g fill="#d99dbd" stroke="#fff" stroke-width="2"><circle cx="155" cy="130" r="17"/><circle cx="245" cy="130" r="17"/></g><g stroke="#b7a4db" stroke-width="3" fill="none"><path d="M0 40 L150 115 M0 220 L150 145 M400 40 L250 115 M400 220 L250 145"/></g><text x="145" y="205" fill="currentColor" font-size="13">kinetochores</text><text x="115" y="22" fill="currentColor" font-size="12">spindle microtubules</text></svg>`;setDetail('kinetochore');return}setDetail(key)}
+function setDetail(k){let d=(lang==='ar'?infoAr[k]:info[k])|| (lang==='ar'?['استكشف هذا الجزء','اختر نقطة تفاعلية أخرى لمتابعة الاستكشاف.']:['Explore this component','Select another hotspot to continue exploring.']);let label=lang==='ar'?'ملاحظة عن التركيب':'STRUCTURE NOTE';let open=lang==='ar'?'افتح مكوّنات':'Open';let cont=lang==='ar'?'تابع إلى DNA →':'Continue to DNA →';$('#details').innerHTML=`<span class="tag">${label}</span><h3>${d[0]}</h3><p>${d[1]}</p>${(k==='dna'||k==='rna')&&atlasState.view!==k?`<button class="btn" onclick="renderAtlas('${k}')">${open} ${k.toUpperCase()} →</button>`:''}${k==='chromatin'?`<button class="btn" onclick="renderAtlas('dna')">${cont}</button>`:''}${k==='kinetochore'?`<p class="micro">${lang==='ar'?'انقسام الخلية / ارتباط المغزل':'CELL DIVISION / SPINDLE ATTACHMENT'}</p>`:''}`;if(atlasState.view==='dna'||atlasState.view==='rna')$('#details').innerHTML+=molToolbar(atlasState.view,k);discover(k==='centromere'?2:3,`${lang==='ar'?'استكشفتَ':'You explored'} ${d[0]}.`)}
+function drawView(type){$('#crumb').textContent=lang==='ar'?({'chromosome':'أطلس الكروموسوم / اختر نقطة تفاعلية','dna':'أطلس DNA / اختر نقطة تفاعلية','rna':'أطلس RNA / اختر نقطة تفاعلية','chromatin':'أطلس الكروماتين / اختر نقطة تفاعلية'}[type]||'أطلس التراكيب'):type.toUpperCase()+' ATLAS / SELECT A HOTSPOT';let html=type==='chromosome'?svgChrom():type==='dna'||type==='rna'?svgMolecule(type):type==='chromatin'?`<svg viewBox="0 0 420 270"><path d="M40 135 C80 30 140 240 190 135 S300 30 380 135" stroke="#d99dbd" stroke-width="8" fill="none"/><g fill="#b7a4db" stroke="#8e79b4" stroke-width="2">${[70,145,220,295,360].map((x,i)=>`<circle cx="${x}" cy="${i%2?95:175}" r="27" class="hot" onclick="pick('chromatin')"/>`).join('')}</g><text x="130" y="25" fill="currentColor">DNA + histone proteins</text><text x="155" y="250" fill="currentColor">nucleosome packaging</text></svg>`:svgChrom();$('#diagram').innerHTML=html;$('#diagram').querySelectorAll('.hot[onclick]').forEach(el=>{el.setAttribute('tabindex','0');el.setAttribute('role','button');if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.textContent.trim()||'Explore structure component')});setDetail(type)}
+let atlasState={view:'chromosome',key:null};const atlasHistory=[];
+function drawAtlas(st){atlasState=st;if(st.view==='centromere')drawPick('centromere');else{drawView(st.view);if(st.key)setDetail(st.key)}const b=$('[onclick="atlasBack()"]');if(b)b.disabled=!atlasHistory.length}
+function goAtlas(view,key){const drawn=$('#diagram').innerHTML;if(drawn&&view===atlasState.view&&key===atlasState.key)return;if(drawn)atlasHistory.push(atlasState);drawAtlas({view,key})}
+function renderAtlas(type){goAtlas(type,null)}
+function pick(key){key==='centromere'?goAtlas('centromere',null):goAtlas(atlasState.view,key)}
+function atlasBack(){const st=atlasHistory.pop();if(st)drawAtlas(st)}
+function molToolbar(type,key){const d=type==='dna';const items=[['backbone','Backbone'],['sugar',d?'Deoxyribose':'Ribose'],['phosphate','Phosphate'],[d?'bases':'uracil','Bases'],[d?'pairing':'rnapair','Base pairing'],...(d?[['hydrogen','Hydrogen bonds']]:[['mrna','mRNA'],['trna','tRNA'],['rrna','rRNA'],['ncrna','Non-coding RNA']])];return `<div class="toolbar">${items.map(([k,t])=>`<button class="btn${k===key?' on':''}" aria-pressed="${k===key}" onclick="pick('${k}')">${t}</button>`).join('')}</div>`}
 function discover(id,msg){if(found.has(id))return;found.add(id);$('#eggCount').textContent=found.size+' / 12';$('#eggBar').style.width=(found.size/12*100)+'%';$('#eggList').textContent=msg+' · Discovery '+found.size+' of 12.';if(found.size===12)openModal('complete')}
 function openModal(which){let c='';if(which==='creator')c=lang==='ar'?`<div class="eyebrow">GENEVA // أرشيف المنشئة</div><h2 style="font:18px var(--pixel);line-height:1.8">إلى من عثر على هذه الرسالة...</h2><p class="note">في مكان ما بين الكروموسومات والكيوبتات وكل هذه الاكتشافات الصغيرة، وجدت شيئًا لم يكن من المفترض أن يكون واضحًا.</p><p class="note">بدأ هذا المشروع بالفضول؛ ذلك النوع الذي يجعلك تطرح سؤالًا إضافيًا، وتفتح بابًا آخر، وتنظر عن قرب إلى أمور يغفل عنها معظم الناس.</p><p class="note">أتمنى أن تذكّرك GENEVA بأن العلم لا يقتصر على معرفة الإجابات، بل يتطلب الشجاعة لمواصلة طرح الأسئلة.</p><p class="note" style="text-align:right;color:var(--pink)">— Zoona S. · المنشئة</p>`:`<div class="eyebrow">GENEVA // CREATOR'S ARCHIVE</div><h2 style="font:18px var(--pixel);line-height:1.8">TO WHOEVER FOUND THIS...</h2><p class="note">Somewhere between the chromosomes, the qubits, and all these little discoveries, you found something that wasn't meant to be obvious.</p><p class="note">This project began with curiosity — the kind that makes you ask one more question, open one more door, and look a little closer at things most people overlook.</p><p class="note">I hope GENEVA reminds you that science isn't just about knowing the answers. It's about having the courage to keep asking questions.</p><p class="note" style="text-align:right;color:var(--pink)">— Zoona S. · The Creator</p>`;else c=lang==='ar'?`<h2>عُثر على جميع ملاحظات الميدان.</h2><p class="note">استكشفت كل زاوية صغيرة. الفضول يليق بك.</p>`:`<h2>ALL FIELD NOTES FOUND.</h2><p class="note">You explored every little corner. Curiosity looks good on you.</p>`;$('#modalContent').innerHTML=c;$('#modal').classList.add('open');if(which==='creator')discover(10,'You found the creator’s personal note.')}
-function closeModal(){$('#modal').classList.remove('open')}
+function closeModal(){document.querySelectorAll('.modal.open').forEach(m=>m.id==='modal'?m.classList.remove('open'):m.remove())}
 const questions=[['What is a chromosome made of?',['Only protein','DNA packaged with proteins','Only RNA'],1],['Which sugar is found in RNA?',['Ribose','Deoxyribose','Glucose'],0],['Which base is used in RNA instead of thymine?',['Cytosine','Uracil','Guanine'],1],['What does a qubit describe?',['A classical bit only','A unit of quantum information','A DNA base'],1],['Do quantum computers currently replace classical genomics tools?',['Yes, in most tasks','No; practical advantage is still limited and task-dependent','They read genomes instantly'],1]];
 const questionsAr=[
 ['ممّ يتكوّن الكروموسوم؟',['بروتين فقط','DNA مغلّف ببروتينات','RNA فقط'],1],
@@ -465,7 +492,7 @@ Object.assign(arText,{
 
 // Arabic text for the new long-form panels is handled explicitly on language changes.
 const originalToggleLang=toggleLang;
-toggleLang=function(){originalToggleLang();const ar=lang==='ar';const pairs=[['lab .section-head h2','مختبر الحوسبة الكمومية.'],['bridge .section-head h2','أين يلتقي الكم بعلم الوراثة؟'],['map .section-head h2','كوكبة المعرفة.'],['glossary .section-head h2','مسرد المصطلحات العلمية.'],['challenge .section-head h2','غرفة التحديات.'],['observatory .section-head h2','انظر إلى ما وراء الدرس.'],['thinker .section-head h2','ركن المفكر.']];pairs.forEach(([sel,arTextValue])=>{const el=document.querySelector('#'+sel);if(el){if(!el.dataset.enText)el.dataset.enText=el.textContent;el.textContent=ar?arTextValue:el.dataset.enText;}});if($('#glossarySearch'))$('#glossarySearch').placeholder=ar?'ابحث عن مصطلح…':'Search terms: qubit, genome, nucleotide…';if($('#thinkResponse'))$('#thinkResponse').placeholder=ar?'اكتب أفكارك هنا…':'Write your thoughts here…';if($('#challengeBox'))drawChallenge();if($('#quizbox')&&$('#quiz')?.classList.contains('active')&&typeof drawQ==='function')drawQ();renderGlossary();};
+toggleLang=function(){originalToggleLang();const ar=lang==='ar';const pairs=[['lab .section-head h2','مختبر الحوسبة الكمومية.'],['bridge .section-head h2','أين يلتقي الكم بعلم الوراثة؟'],['map .section-head h2','كوكبة المعرفة.'],['glossary .section-head h2','مسرد المصطلحات العلمية.'],['challenge .section-head h2','غرفة التحديات.'],['observatory .section-head h2','انظر إلى ما وراء الدرس.'],['thinker .section-head h2','ركن المفكر.']];pairs.forEach(([sel,arTextValue])=>{const el=document.querySelector('#'+sel);if(el){if(!el.dataset.enText)el.dataset.enText=el.textContent;el.textContent=ar?arTextValue:el.dataset.enText;}});if($('#glossarySearch'))$('#glossarySearch').placeholder=ar?'ابحث عن مصطلح…':'Search terms: qubit, genome, nucleotide…';if($('#thinkResponse'))$('#thinkResponse').placeholder=ar?'اكتب أفكارك هنا…':'Write your thoughts here…';if($('#challengeBox'))drawChallenge();if($('#quizbox')&&$('#quiz')?.classList.contains('active')&&typeof drawQ==='function')drawQ();renderGlossary();drawAtlas(atlasState);};
 renderGlossary();drawChallenge();updateQubit(50);
 
 
@@ -507,4 +534,557 @@ const cursor=$('#genevaCursor');if(cursor&&matchMedia('(hover:hover) and (pointe
 (function(){const host=$('#ambientParticles');if(!host||matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<24;i++){const dot=document.createElement('i');dot.style.left=(Math.random()*100)+'%';dot.style.setProperty('--dur',(15+Math.random()*18)+'s');dot.style.setProperty('--delay',(-Math.random()*25)+'s');dot.style.setProperty('--dx',(-45+Math.random()*90)+'px');host.appendChild(dot)}})();
 updateProgress();
 
-</script></body></html>
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  var T = window.THREE, box = document.getElementById('dna3d'), renderer;
+  if (!T || !box) return;
+  try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.domElement.style.display = 'block';
+  box.textContent = ''; box.style.display = 'block';
+  box.appendChild(renderer.domElement);
+
+  var scene = new T.Scene(), camera = new T.PerspectiveCamera(32, 1, 0.1, 100);
+  var tilt = new T.Group(), helix = new T.Group();
+  tilt.rotation.z = -0.5; helix.position.y = -3.6;
+  tilt.add(helix); scene.add(tilt);
+
+  var vertex = 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }';
+  var head = 'varying vec3 vN; varying vec3 vV; void main(){ vec3 V = normalize(vV), N = normalize(vN); if (dot(N,V) < 0.0) N = -N; vec3 R = reflect(-V,N); float edge = 1.0 - dot(N,V);';
+
+  var glassShader = 'uniform float k; uniform vec3 c1, c2;' + head +
+    'float light = smoothstep(.85,.99,dot(R,normalize(vec3(-.6,.6,.5)))) + smoothstep(.93,1.,dot(R,normalize(vec3(.8,-.2,.5))));' +
+    'float strip = smoothstep(.08,0.,abs(R.x+.55))*.6 + smoothstep(.05,0.,abs(R.x-.7))*.5;' +
+    'vec3 col = mix(c1, c2, smoothstep(.2,.9,edge));' +
+    'col = mix(col, vec3(1.), clamp(light + strip + smoothstep(.9,1.,edge)*.7, 0., 1.));' +
+    'gl_FragColor = vec4(col, k * clamp(.14 + .75*pow(edge,1.6) + light + strip, 0., .96)); }';
+
+  var solidShader = 'uniform vec3 tint;' + head +
+    'float lit = max(dot(N,normalize(vec3(-.4,.7,.6))),0.);' +
+    'float shine = smoothstep(.82,.98,dot(R,normalize(vec3(-.5,.6,.6)))) + smoothstep(.08,0.,abs(R.x-.5))*.5;' +
+    'gl_FragColor = vec4(tint*(.65+.5*lit) + shine + .3*pow(edge,3.), 1.); }';
+
+  function solid(color) {
+    return new T.ShaderMaterial({ uniforms: { tint: { value: new T.Color(color) } }, vertexShader: vertex, fragmentShader: solidShader });
+  }
+  var c1 = { value: new T.Color() }, c2 = { value: new T.Color() };
+  function glassSide(side, strength) {
+    return new T.ShaderMaterial({ uniforms: { k: { value: strength }, c1: c1, c2: c2 }, vertexShader: vertex, fragmentShader: glassShader,
+      side: side, transparent: true, depthWrite: false });
+  }
+  var back = glassSide(T.BackSide, 0.55), front = glassSide(T.FrontSide, 1);
+  var pale = solid('#c3b0f2'), deep = solid('#8462cc'), core = solid('#e4dbff');
+
+  function add(geo, m, p, order) {
+    var o = new T.Mesh(geo, m); if (p) o.position.copy(p); o.renderOrder = order || 0; helix.add(o); return o;
+  }
+  // Glass is drawn twice (far wall, then near wall) so it looks thick
+  function glass(geo, p) { add(geo, back, p, 1); add(geo, front, p, 2); }
+
+  // Right-handed helix, 10 base pairs per turn
+  function point(i, offset) {
+    var a = i * Math.PI / 5;
+    return new T.Vector3(1.2 * Math.sin(a + offset), 4.5 * a / (2 * Math.PI), 1.2 * Math.cos(a + offset));
+  }
+  var ball = new T.SphereGeometry(0.25, 32, 24);
+  [0, 2.5].forEach(function (offset) {
+    var pts = [];
+    for (var j = 0; j <= 200; j++) pts.push(point(j / 200 * 16, offset));
+    var curve = new T.CatmullRomCurve3(pts);
+    glass(new T.TubeGeometry(curve, 260, 0.25, 32, false));
+    add(new T.TubeGeometry(curve, 260, 0.05, 10, false), core);
+    glass(ball, pts[0]); glass(ball, pts[200]);
+  });
+
+  var up = new T.Vector3(0, 1, 0);
+  function rod(a, b, from, to, radius, m) {
+    var p = a.clone().lerp(b, from), d = a.clone().lerp(b, to).sub(p);
+    var o = add(new T.CylinderGeometry(radius, radius, d.length(), 24), m, p.addScaledVector(d, 0.5));
+    o.quaternion.setFromUnitVectors(up, d.normalize());
+  }
+  'ATGCGTACGATTACGCA'.split('').forEach(function (base, i) {
+    var a = point(i, 0), b = point(i, 2.5), m = base === 'A' || base === 'T' ? pale : deep;
+    rod(a, b, 0.08, 0.49, 0.065, m); rod(a, b, 0.51, 0.92, 0.065, m);
+    rod(a, b, 0.14, 0.2, 0.12, pale); rod(a, b, 0.8, 0.86, 0.12, pale);
+  });
+
+  function resize() {
+    var w = box.clientWidth, h = box.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.position.z = Math.max(13.8, 12 / camera.aspect);
+    camera.updateProjectionMatrix();
+    renderer.render(scene, camera);
+  }
+  new ResizeObserver(resize).observe(box);
+  // Backdrop: a slow spiral of light and orbit rings carrying glowing beads
+  var dot = document.createElement('canvas'); dot.width = dot.height = 32;
+  var g2 = dot.getContext('2d'), fall = g2.createRadialGradient(16, 16, 0, 16, 16, 16);
+  fall.addColorStop(0, '#fff'); fall.addColorStop(0.35, 'rgba(255,255,255,.8)'); fall.addColorStop(1, 'rgba(255,255,255,0)');
+  g2.fillStyle = fall; g2.fillRect(0, 0, 32, 32);
+  var sprite = new T.CanvasTexture(dot);
+  var spots = [];
+  for (var n = 0; n < 900; n++) {
+    var r = 0.5 + 3.4 * Math.pow(Math.random(), 0.8), ang = (n % 4) * Math.PI / 2 + r * 1.4 + (Math.random() - 0.5) * 0.4;
+    spots.push(r * Math.cos(ang), r * Math.sin(ang), -2.5 + (Math.random() - 0.5) * 0.7);
+  }
+  var cloud = new T.BufferGeometry(); cloud.setAttribute('position', new T.Float32BufferAttribute(spots, 3));
+  var stars = new T.PointsMaterial({ size: 0.11, map: sprite, transparent: true, depthWrite: false, opacity: 0.85 });
+  var galaxy = new T.Points(cloud, stars); scene.add(galaxy);
+  var line = new T.MeshBasicMaterial({ transparent: true, opacity: 0.5, depthWrite: false });
+  var bead = new T.SpriteMaterial({ map: sprite, transparent: true, depthWrite: false });
+  var rings = [[3.0, 1.35, 0.35, 1.3], [3.35, 1.75, -0.4, -0.3], [2.6, 1.25, -0.2, -2.1]].map(function (v) {
+    var ring = new T.Group(); ring.rotation.set(v[1], v[2], 0); ring.position.y = v[3]; scene.add(ring);
+    ring.add(new T.Mesh(new T.TorusGeometry(v[0], 0.012, 6, 160), line));
+    [0, 2.4, 4.3].forEach(function (a, i) {
+      var b = new T.Sprite(bead); b.position.set(v[0] * Math.cos(a), v[0] * Math.sin(a), 0); b.scale.setScalar(0.42 - i * 0.1); ring.add(b);
+    });
+    return ring;
+  });
+  function theme() {
+    var dark = document.documentElement.dataset.theme === 'dark';
+    // Every shade comes from the colour of "genetics" in the headline
+    var word = document.querySelector('.hero h1 em');
+    var base = new T.Color(word ? getComputedStyle(word).color : '#bd84a9');
+    function mix(to, amount) { return base.clone().lerp(new T.Color(to), amount); }
+    c1.value.copy(dark ? mix('#000000', 0.35) : mix('#ffffff', 0.6));
+    c2.value.copy(dark ? mix('#ffffff', 0.3) : base);
+    pale.uniforms.tint.value.copy(mix('#ffffff', 0.4));
+    deep.uniforms.tint.value.copy(dark ? base : mix('#000000', 0.12));
+    core.uniforms.tint.value.copy(mix('#ffffff', 0.75));
+    stars.color.copy(dark ? mix('#ffffff', 0.35) : base);
+    stars.blending = dark ? T.AdditiveBlending : T.NormalBlending;
+    line.color.copy(dark ? mix('#ffffff', 0.2) : base);
+    bead.color.copy(dark ? mix('#ffffff', 0.55) : base);
+    box.style.setProperty('--dna-glow', '#' + base.getHexString());
+  }
+  new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  theme();
+  resize();
+
+  var drag = false, px = 0, last = 0, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  box.addEventListener('pointerdown', function (e) { drag = true; px = e.clientX; });
+  ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, function () { drag = false; }); });
+  addEventListener('pointermove', function (e) {
+    if (drag) { helix.rotation.y += (e.clientX - px) * 0.01; px = e.clientX; }
+  });
+  renderer.setAnimationLoop(function (t) {
+    if (!box.offsetParent) return;
+    if (!drag && !still) helix.rotation.y += Math.min(t - last, 50) * 0.00025;
+    if (!still) {
+      var d = Math.min(t - last, 50);
+      galaxy.rotation.z -= d * 0.00012;
+      rings.forEach(function (ring, i) { ring.rotation.z += d * (0.00025 + i * 0.00012) * (i % 2 ? -1 : 1); });
+    }
+    last = t;
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+<script>
+Object.assign(arText,{'Non-coding RNA':'RNA غير المشفّر'});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.tab,.quizopt');if(!b)return;b.classList.add('shine');setTimeout(()=>b.classList.remove('shine'),750)});
+</script>
+<style>
+html{overflow-x:clip}
+.hero{position:relative;isolation:isolate;overflow:visible!important}
+#heroBack{position:absolute;top:-40px;left:50%;width:100vw;height:calc(100% + 80px);transform:translateX(-50%);z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 10%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 10%,#000 86%,transparent)}
+</style>
+<script>
+(function () {
+  var hero = document.querySelector('.hero');
+  if (!hero) return;
+  var c = document.createElement('canvas'), g = c.getContext('2d');
+  c.id = 'heroBack'; c.setAttribute('aria-hidden', 'true'); hero.appendChild(c);
+  var W = 0, H = 0, now = 0, rgb = '189,131,169', dark = false;
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var stars = [];
+  for (var i = 0; i < 110; i++) stars.push([Math.random(), Math.random(), Math.random() * 6.28, 0.6 + Math.random() * 1.6]);
+  function ink(a) { return 'rgba(' + rgb + ',' + a + ')'; }
+  function theme() {
+    var word = hero.querySelector('h1 em');
+    if (word) rgb = getComputedStyle(word).color.match(/[0-9]+/g).slice(0, 3).join(',');
+    dark = document.documentElement.dataset.theme === 'dark';
+  }
+  function dot(x, y, r, a) { g.fillStyle = ink(a); g.beginPath(); g.arc(x, y, r, 0, 6.29); g.fill(); }
+  function draw() {
+    if (!W) return;
+    g.clearRect(0, 0, W, H);
+    var t = now * 0.001, boost = dark ? 1 : 1.5, i, x, k;
+    // soft drifting glows
+    [[0.16, 0.3, 0.3], [0.38, 0.78, 0.26]].forEach(function (b, n) {
+      var cx = W * b[0] + Math.sin(t * 0.25 + n * 3) * 50, cy = H * b[1] + Math.cos(t * 0.2 + n) * 36, r = W * b[2];
+      var f = g.createRadialGradient(cx, cy, 0, cx, cy, r);
+      f.addColorStop(0, ink(0.2 * boost)); f.addColorStop(1, ink(0));
+      g.fillStyle = f; g.fillRect(0, 0, W, H);
+    });
+    // silk-like quantum waves
+    g.lineWidth = 1;
+    for (k = 0; k < 18; k++) {
+      g.strokeStyle = ink((0.05 + k * 0.006) * boost);
+      g.beginPath();
+      for (x = 0; x <= W + 10; x += 10) {
+        var y = H * 0.66 + (k - 9) * 4 + Math.sin(x * 0.0055 + t * 0.45 + k * 0.14) * H * 0.2 * Math.sin(x * 0.0018 - t * 0.2 + k * 0.05);
+        if (x) g.lineTo(x, y); else g.moveTo(x, y);
+      }
+      g.stroke();
+    }
+    // a faint dotted DNA echo on the same diagonal as the model
+    g.save(); g.translate(W * 0.27, H * 0.45); g.rotate(-1.07);
+    for (i = -34; i <= 34; i++) {
+      var a = i * 0.26 + t * 0.6, px = i * 15, y1 = Math.sin(a) * 85, y2 = Math.sin(a + 2.5) * 85;
+      var fade = (1 - Math.abs(i) / 36) * boost;
+      dot(px, y1, 2.4 + Math.cos(a), 0.3 * fade);
+      dot(px, y2, 2.4 + Math.cos(a + 2.5), 0.3 * fade);
+      if (i % 3 === 0) { g.strokeStyle = ink(0.13 * fade); g.beginPath(); g.moveTo(px, y1); g.lineTo(px, y2); g.stroke(); }
+    }
+    g.restore();
+    // twinkling particles
+    stars.forEach(function (s) {
+      var sy = (((s[1] - t * 0.006 * s[3]) % 1) + 1) % 1;
+      dot(s[0] * W, sy * H, s[3], (0.12 + 0.4 * Math.abs(Math.sin(t * 0.9 + s[2]))) * boost);
+    });
+  }
+  function size() {
+    var d = Math.min(devicePixelRatio, 1.5);
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    draw();
+  }
+  new ResizeObserver(size).observe(c);
+  new MutationObserver(function () { theme(); draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  theme(); size();
+  var last = 0;
+  if (!still) requestAnimationFrame(function frame(t) {
+    requestAnimationFrame(frame);
+    if (t - last < 33 || !c.offsetParent) return;
+    last = now = t; draw();
+  });
+})();
+</script>
+<style>
+.atlas3d{width:100%}
+.atlas3d canvas{display:block;width:100%;height:420px;touch-action:pan-y;cursor:pointer;transition:opacity .4s}
+.atlas3d small{display:block;text-align:center;opacity:.7}
+.atlas3d .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px}
+.atlas3d .chips .btn{padding:7px 12px;font-size:.8rem}
+</style>
+<script>
+(function () {
+  var T = window.THREE, renderer;
+  if (!T) return;
+  try { renderer = new T.WebGLRenderer({ antialias: true, alpha: true }); } catch (e) { return; }
+  Object.assign(info, {
+    chromosome: ['Chromosome', 'A long DNA molecule packaged with proteins. This one has been copied, so it has two sister chromatids joined at the centromere. Tap a part to explore it.'],
+    histone: ['Histone core', 'Eight histone proteins, two each of H2A, H2B, H3 and H4, form the spool that DNA wraps around.'],
+    nucleosome: ['Nucleosome', 'About 147 base pairs of DNA wrapped roughly 1.7 times around a histone core. It is the basic repeating unit of chromatin.'],
+    linker: ['Linker DNA', 'The stretch of DNA joining one nucleosome to the next.'],
+    h1: ['Histone H1', 'A linker histone that binds where DNA enters and leaves the nucleosome and helps chromatin pack more tightly.'],
+    tail: ['Histone tails', 'Flexible protein ends that stick out from the core. Chemical tags on them help control how open the chromatin is.'],
+    polymerase: ['RNA polymerase', 'The enzyme that reads a DNA template and builds an RNA copy. This is transcription.']
+  });
+  Object.assign(infoAr, {
+    chromosome: ['الكروموسوم', 'جزيء DNA طويل مرصوص مع البروتينات. هذا الكروموسوم منسوخ، لذا له كروماتيدان شقيقان متصلان عند السنترومير. اضغط على جزء لاستكشافه.'],
+    histone: ['لب الهستون', 'ثمانية بروتينات هستونية، اثنان من كل من H2A وH2B وH3 وH4، تشكّل البكرة التي يلتف حولها DNA.'],
+    nucleosome: ['النيوكليوسوم', 'نحو 147 زوجًا قاعديًا من DNA تلتف قرابة 1.7 لفة حول لب الهستون، وهو الوحدة الأساسية المتكررة في الكروماتين.'],
+    linker: ['DNA الرابط', 'قطعة DNA التي تصل بين نيوكليوسوم وآخر.'],
+    h1: ['الهستون H1', 'هستون رابط يرتبط عند دخول DNA إلى النيوكليوسوم وخروجه منه ويساعد على رصّ الكروماتين.'],
+    tail: ['ذيول الهستون', 'أطراف بروتينية مرنة تبرز من اللب، وتساعد العلامات الكيميائية عليها على التحكم في انفتاح الكروماتين.'],
+    polymerase: ['بوليميراز RNA', 'إنزيم يقرأ قالب DNA ويبني نسخة RNA، وتسمى هذه العملية النسخ.']
+  });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  var cv = renderer.domElement, stage = document.createElement('div'), hint = document.createElement('small'), chips = document.createElement('div');
+  stage.className = 'atlas3d'; chips.className = 'chips'; stage.append(cv, hint, chips);
+  cv.setAttribute('aria-label', '3D structure model');
+  var scene = new T.Scene(), camera = new T.PerspectiveCamera(35, 1, 0.1, 100), group = new T.Group(), sun = new T.DirectionalLight(0xffffff, 0.65);
+  sun.position.set(3, 5, 6); scene.add(group, sun, new T.HemisphereLight(0xffffff, 0x8a6a9a, 0.85));
+  var view = '', meshes = [], start = 0, from = 1, dive = null, spin = 0, W = 0;
+  var ball = new T.SphereGeometry(1, 24, 18), ring = new T.CylinderGeometry(1, 1, 0.55, 5);
+  var colors = { A: '#d99dbd', T: '#e8c78e', U: '#d99dbd', G: '#7da995', C: '#9e8bc9' };
+
+  function V(x, y, z) { return new T.Vector3(x, y, z); }
+  function mesh(geo, color, tags) {
+    var m = new T.Mesh(geo, new T.ShaderMaterial({ transparent: true, depthWrite: false,
+      uniforms: { tint: { value: new T.Color(color) }, dim: { value: 1 }, hot: { value: 0 } },
+      vertexShader: 'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalMatrix * normal; vV = -mv.xyz; gl_Position = projectionMatrix * mv; }',
+      fragmentShader: 'uniform vec3 tint; uniform float dim, hot; varying vec3 vN; varying vec3 vV; void main(){ vec3 V = normalize(vV), N = normalize(vN); if (dot(N,V) < 0.) N = -N; vec3 R = reflect(-V,N); float edge = 1. - dot(N,V);' +
+        'float shine = smoothstep(.85,.99,dot(R,normalize(vec3(-.5,.6,.6)))) + smoothstep(.93,1.,dot(R,normalize(vec3(.8,-.2,.5)))) + smoothstep(.08,0.,abs(R.x+.5))*.4;' +
+        'vec3 col = mix(tint, vec3(1.), clamp(shine + smoothstep(.85,1.,edge)*.55, 0., 1.));' +
+        'gl_FragColor = vec4(col, dim * clamp(.36 + .55*pow(edge,1.5) + shine + hot*.4, 0., .97)); }' }));
+    m.userData.tags = tags; group.add(m); meshes.push(m); return m;
+  }
+  function orb(p, r, color, tags, geo) { var m = mesh(geo || ball, color, tags); m.position.copy(p); m.scale.setScalar(r); return m; }
+  function tube(pts, r, color, tags) { return mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), pts.length * 6, r, 10, false), color, tags); }
+  function stick(a, b, from, to, r, color, tags) {
+    var p = a.clone().lerp(b, from), d = a.clone().lerp(b, to).sub(p), m = mesh(new T.CylinderGeometry(r, r, d.length(), 12), color, tags);
+    m.position.copy(p).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(V(0, 1, 0), d.normalize());
+  }
+  function pair(a, b, first, second, tags) { stick(a, b, 0.05, 0.43, 0.09, colors[first], tags); stick(a, b, 0.57, 0.95, 0.09, colors[second], tags); }
+
+  var build = {
+    chromosome: function () {
+      [-1, 1].forEach(function (s) {
+        var color = s < 0 ? '#d99dbd' : '#9e8bc9', cen = V(0.24 * s, 0.6, 0);
+        [['p', [cen, V(0.7 * s, 1.5, 0), V(1.1 * s, 2.4, 0)]], ['q', [cen, V(0.75 * s, -0.9, 0), V(1.1 * s, -2.6, 0)]]].forEach(function (arm) {
+          var tags = [arm[0], 'sisters'], curve = new T.CatmullRomCurve3(arm[1]), coil = [], tip = arm[1][2];
+          for (var k = 0; k <= 90; k++) coil.push(curve.getPoint(k / 90).add(V(0.22 * Math.cos(k * 0.8), 0, 0.22 * Math.sin(k * 0.8))));
+          tube(coil, 0.05, '#8e79b4', tags);
+          tube(arm[1], 0.4, color, tags);
+          orb(tip, 0.43, '#e8c78e', ['telomere']);
+        });
+      });
+      orb(V(0, 0.6, 0), 1, '#a9c5b5', ['centromere']).scale.set(0.62, 0.36, 0.55);
+    },
+    centromere: function () {
+      [-1, 1].forEach(function (s) {
+        tube([V(1.5 * s, 2.2, 0), V(0.55 * s, 0, 0), V(1.5 * s, -2.2, 0)], 0.5, s < 0 ? '#d99dbd' : '#9e8bc9', ['sisters']);
+        orb(V(1.1 * s, 0, 0), 1, '#d6bd91', ['kinetochore']).scale.set(0.18, 0.62, 0.62);
+        [-0.4, -0.13, 0.13, 0.4].forEach(function (y) { tube([V(1.2 * s, y, 0), V(2 * s, y * 1.6, 0), V(2.8 * s, y * 2.6, 0)], 0.04, '#b7a4db', ['kinetochore']); });
+      });
+      orb(V(0, 0, 0), 1, '#a9c5b5', ['centromere']).scale.set(0.8, 0.55, 0.65);
+    },
+    chromatin: function () {
+      var last = V(-5, -1, -0.3);
+      for (var i = 0; i < 4; i++) {
+        var c = V(-3.6 + 2.4 * i, i % 2 ? 0.55 : -0.55, 0), one = i === 1 ? ['nucleosome'] : [], wrap = [];
+        for (var k = 0; k <= 48; k++) {
+          var a = Math.PI - k / 48 * 3.4 * Math.PI;
+          wrap.push(c.clone().add(V(0.78 * Math.cos(a), 0.78 * Math.sin(a), -0.32 + 0.64 * k / 48)));
+        }
+        tube([last, last.clone().lerp(wrap[0], 0.5).add(V(0, 0.15, 0)), wrap[0]], 0.11, '#9e8bc9', ['dna', 'linker']);
+        tube(wrap, 0.11, '#9e8bc9', ['dna'].concat(one));
+        for (var n = 0; n < 8; n++) orb(c.clone().add(V(n & 1 ? 0.24 : -0.24, n & 2 ? 0.24 : -0.24, n & 4 ? 0.18 : -0.18)), 0.3, (n % 3) ? '#d99dbd' : '#b7a4db', ['histone'].concat(one));
+        orb(c.clone().add(V(-0.95, -0.15, -0.3)), 0.2, '#d6bd91', ['h1'].concat(one));
+        [-1, 1].forEach(function (side) {
+          tube([c.clone().add(V(0.2 * side, 0.3, 0.3)), c.clone().add(V(0.55 * side, 0.7, 0.55)), c.clone().add(V(0.4 * side, 0.95, 0.6)), c.clone().add(V(0.7 * side, 1.2, 0.6))], 0.045, '#d99dbd', ['tail'].concat(one));
+        });
+        last = wrap[48];
+      }
+      tube([last, V(4.6, 0.1, 0.3), V(5.1, -0.2, 0.3)], 0.11, '#9e8bc9', ['dna', 'linker']);
+      var base = V(0, -0.15, 0.55), rna = [];
+      orb(base, 0.36, '#7da995', ['polymerase']);
+      for (var j = 1; j <= 14; j++) rna.push(base.clone().add(V(0.25 * Math.sin(j), j * 0.17, 0.2)));
+      tube(rna, 0.09, '#d99dbd', ['rna']);
+    },
+    dna: function () {
+      function at(i, o) { var a = i * Math.PI / 5 + o; return V(1.1 * Math.sin(a), i * 0.32 - 2.1, 1.1 * Math.cos(a)); }
+      [0, 2.5].forEach(function (o) {
+        var pts = [];
+        for (var k = 0; k <= 80; k++) pts.push(at(k / 80 * 13, o));
+        tube(pts, 0.08, '#9e8bc9', ['backbone']);
+        for (var i = 0; i < 14; i++) {
+          orb(at(i, o), 0.19, '#d99dbd', ['sugar', 'backbone'], ring);
+          if (i < 13) orb(at(i + 0.5, o), 0.15, '#d6bd91', ['phosphate', 'backbone']);
+        }
+      });
+      'ATGCGTACGATTAC'.split('').forEach(function (x, i) {
+        var a = at(i, 0), b = at(i, 2.5);
+        pair(a, b, x, { A: 'T', T: 'A', G: 'C', C: 'G' }[x], ['bases', 'pairing']);
+        [0.46, 0.5, 0.54].forEach(function (f) { orb(a.clone().lerp(b, f), 0.045, '#b7a4db', ['hydrogen', 'pairing']); });
+      });
+    },
+    rna: function () {
+      function side(y, s) { return V(s * 0.8 * Math.cos(y * 1.3), y, s * 0.8 * Math.sin(y * 1.3)); }
+      var pts = [V(-2.2, -3, 0), V(-1.5, -2.3, 0.3), V(-0.7, -1.7, 0)], k, y;
+      for (k = 0; k <= 12; k++) pts.push(side(-1 + k * 0.2, 1));
+      var end = side(1.4, 1), mid = V(0, 1.4, 0), arm = end.clone().sub(mid);
+      for (k = 1; k < 10; k++) {
+        var u = k / 10 * Math.PI, loop = mid.clone().addScaledVector(arm, Math.cos(u)).add(V(0, 1.2 * Math.sin(u), 0));
+        pts.push(loop);
+        if (k % 2) stick(loop, mid.clone().add(V(0, 0.4, 0)), 0, 0.6, 0.09, colors['AUGC'[k % 4]], ['uracil']);
+      }
+      for (k = 12; k >= 0; k--) pts.push(side(-1 + k * 0.2, -1));
+      tube(pts, 0.09, '#d99dbd', ['backbone', 'strand']);
+      var curve = new T.CatmullRomCurve3(pts);
+      for (k = 0; k <= 30; k++) {
+        if (k % 2) orb(curve.getPointAt(k / 30), 0.14, '#d6bd91', ['phosphate', 'backbone']);
+        else orb(curve.getPointAt(k / 30), 0.19, '#b7a4db', ['sugar', 'backbone'], ring);
+      }
+      for (k = 0, y = -0.9; k < 7; k++, y += 0.36) pair(side(y, 1), side(y, -1), 'GAUCGUA'[k], 'CUAGCAU'[k], ['rnapair', 'uracil']);
+      [0.02, 0.06, 0.1].forEach(function (f, i) { var q = curve.getPointAt(f); stick(q, q.clone().add(V(0.7, -0.2, 0)), 0, 1, 0.09, colors['UAG'[i]], ['uracil']); });
+    }
+  };
+
+  function highlight(key) {
+    var any = meshes.some(function (m) { return m.userData.tags.indexOf(key) > -1; });
+    meshes.forEach(function (m) {
+      var on = any && m.userData.tags.indexOf(key) > -1;
+      m.material.uniforms.dim.value = any && !on ? 0.2 : 1;
+      m.material.uniforms.hot.value = on ? 1 : 0;
+    });
+  }
+  function go(key, point) {
+    if (dive) return;
+    var zoom = (view === 'chromatin' && (key === 'dna' || key === 'rna')) || (view === 'chromosome' && (key === 'centromere' || key === 'chromatin'));
+    if (!zoom) { pick(key); return; }
+    if (!point) {
+      var m = meshes.filter(function (x) { return x.userData.tags[0] === key; })[0];
+      point = V(0, 0, 0);
+      if (m && key !== 'centromere') { m.geometry.computeBoundingBox(); point = group.localToWorld(m.geometry.boundingBox.getCenter(point)); }
+      else if (m) point = m.getWorldPosition(point);
+    }
+    dive = { target: point, t0: performance.now() };
+    cv.style.opacity = 0;
+    setTimeout(function () { dive = null; if (key === 'centromere') pick(key); else renderAtlas(key); cv.style.opacity = 1; }, 480);
+  }
+  function mount(next) {
+    var ar = lang === 'ar';
+    $('#diagram').replaceChildren(stage);
+    hint.textContent = ar ? 'اسحب للتدوير · اضغط على أي جزء' : 'Drag to turn · tap a part';
+    chips.textContent = '';
+    ({ chromosome: [['p', 'p arm', 'الذراع p'], ['q', 'q arm', 'الذراع q'], ['centromere', 'Centromere', 'السنترومير'], ['telomere', 'Telomeres', 'التيلوميرات'], ['sisters', 'Sister chromatids', 'الكروماتيدان الشقيقان'], ['chromatin', 'Zoom into chromatin →', 'تكبير الكروماتين']], centromere: [['kinetochore', 'Kinetochore', 'الكينيتوكور'], ['centromere', 'Centromere', 'السنترومير'], ['sisters', 'Sister chromatids', 'الكروماتيدان الشقيقان']], chromatin: [['histone', 'Histones', 'الهستونات'], ['nucleosome', 'Nucleosome', 'النيوكليوسوم'], ['linker', 'Linker DNA', 'DNA الرابط'], ['h1', 'Histone H1', 'الهستون H1'], ['tail', 'Histone tails', 'ذيول الهستون'], ['polymerase', 'RNA polymerase', 'بوليميراز RNA'], ['dna', 'Zoom into DNA →', 'تكبير DNA'], ['rna', 'Zoom into RNA →', 'تكبير RNA']] }[next] || []).forEach(function (c) {
+      var b = document.createElement('button'); b.className = 'btn'; b.textContent = c[ar ? 2 : 1]; b.onclick = function () { go(c[0]); }; chips.appendChild(b);
+    });
+    if (next === view) return;
+    from = !view ? 1 : next === 'chromosome' || (next === 'chromatin' && view !== 'chromosome') ? 0.5 : 2.6;
+    view = next; start = performance.now(); spin = 0;
+    meshes.forEach(function (m) { m.material.dispose(); if (m.geometry !== ball && m.geometry !== ring) m.geometry.dispose(); group.remove(m); });
+    meshes = [];
+    build[next]();
+  }
+
+  var flatDraw = drawView, flatDetail = setDetail;
+  drawView = function (t) { flatDraw(t); if (build[t]) { mount(t); highlight(''); } };
+  setDetail = function (k) { flatDetail(k); highlight(k); };
+  var flatPick = drawPick;
+  drawPick = function (k) { flatPick(k); if (k === 'centromere') { mount(k); highlight(''); } };
+  drawAtlas(atlasState);
+
+  var down = null, ray = new T.Raycaster();
+  cv.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY, px: e.clientX }; });
+  addEventListener('pointercancel', function () { down = null; });
+  addEventListener('pointermove', function (e) { if (down) { spin += (e.clientX - down.px) * 0.01; down.px = e.clientX; } });
+  addEventListener('pointerup', function (e) {
+    if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 10) {
+      var r = cv.getBoundingClientRect();
+      ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, camera);
+      var hit = ray.intersectObjects(meshes)[0];
+      if (hit) go(hit.object.userData.tags[0], hit.point);
+    }
+    down = null;
+  });
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  requestAnimationFrame(function frame(now) {
+    requestAnimationFrame(frame);
+    if (!view || !stage.offsetParent) return;
+    var w = cv.clientWidth;
+    if (w && w !== W) { W = w; renderer.setSize(w, 420, false); camera.aspect = w / 420; camera.updateProjectionMatrix(); }
+    var fit = { chromosome: [2, 3.2], centromere: [3.1, 2.6], chromatin: [5.4, 2.4], dna: [1.6, 2.6], rna: [2.4, 3.3] }[view];
+    var e = 1 - Math.pow(1 - Math.min(Math.max(now - start, 0) / 900, 1), 3);
+    var dist = Math.max(fit[1], fit[0] / camera.aspect) / 0.315 * (from + (1 - from) * (still ? 1 : e));
+    camera.position.set(0, 0, dist); camera.lookAt(0, 0, 0);
+    if (dive) {
+      var q = Math.pow(Math.min(Math.max(now - dive.t0, 0) / 480, 1), 2);
+      camera.position.lerp(dive.target.clone().add(V(0, 0, 1.6)), q);
+      camera.lookAt(dive.target.clone().multiplyScalar(q));
+    } else if (!still && !down && (view === 'dna' || view === 'rna')) spin += 0.004;
+    group.rotation.y = spin + (view !== 'dna' && view !== 'rna' && !still && !dive ? Math.sin(now * 0.0004) * 0.3 : 0);
+    renderer.render(scene, camera);
+  });
+})();
+</script>
+<style>
+#pageBack{position:fixed;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.view:not(#home){padding-bottom:110px}
+@media print{#pageBack{display:none}}
+</style>
+<script>
+(function () {
+  var c = document.createElement('canvas'), g = c.getContext('2d');
+  c.id = 'pageBack'; c.setAttribute('aria-hidden', 'true'); document.body.appendChild(c);
+  var ids = ['learn', 'structure', 'quantum', 'lab', 'bridge', 'map', 'glossary', 'challenge', 'observatory', 'certificate', 'thinker', 'quiz', 'field', 'expert', 'home'];
+  var pal = ['217,157,189', '158,139,201', '189,131,169', '183,164,219', '125,169,149'];
+  var W = 0, H = 0, rgb = pal[0], shown = '';
+  function rnd(i) { var v = Math.sin(i * 12.9898) * 43758.5453; return v - Math.floor(v); }
+  function ink(a) { return 'rgba(' + rgb + ',' + Math.max(0, a) + ')'; }
+  function circle(x, y, r, a, line) {
+    g.beginPath(); g.arc(x, y, Math.max(0, r), 0, 6.29);
+    if (line) { g.strokeStyle = ink(a); g.stroke(); } else { g.fillStyle = ink(a); g.fill(); }
+  }
+  function draw(t) {
+    var v = document.querySelector('.view.active'), n = v ? ids.indexOf(v.id) : -1;
+    g.clearRect(0, 0, W, H);
+    if (n < 0) return;
+    c.style.opacity = v.id === 'home' ? Math.min(1, Math.max(0, (scrollY - 150) / 350)) : 1;
+    rgb = '189,131,169'; // the pink of "genetics" on every page
+    var k = document.documentElement.dataset.theme === 'dark' ? 1 : 1.5, i, x, y, cx = W * (0.2 + 0.6 * rnd(n + 1)), cy = H * (0.3 + 0.4 * rnd(n + 7));
+    [[cx, cy], [W - cx, H - cy]].forEach(function (q, j) {
+      var r = Math.max(W, H) * 0.34, gx = q[0] + Math.sin(t * 0.25 + j * 3) * 60, f = g.createRadialGradient(gx, q[1], 0, gx, q[1], r);
+      f.addColorStop(0, ink(0.17 * k)); f.addColorStop(1, ink(0)); g.fillStyle = f; g.fillRect(0, 0, W, H);
+    });
+    for (i = 0; i < 60; i++) circle(rnd(i + n) * W, ((rnd(i * 3 + n) - t * 0.006) % 1 + 1) % 1 * H, 0.6 + rnd(i) * 1.6, (0.12 + 0.3 * Math.abs(Math.sin(t + i))) * k);
+    g.lineWidth = 1;
+    var motif = n % 6;
+    if (motif === 0) for (i = 0; i < 16; i++) {
+      g.beginPath();
+      for (x = 0; x <= W + 10; x += 10) g.lineTo(x, H * (0.3 + 0.5 * rnd(n)) + i * 5 + Math.sin(x * 0.005 + t * 0.4 + i * 0.14) * H * 0.18 * Math.sin(x * 0.0018 - t * 0.2 + n));
+      g.strokeStyle = ink((0.05 + i * 0.005) * k); g.stroke();
+    }
+    if (motif === 1) {
+      g.save(); g.translate(cx, H / 2); g.rotate(-1 + (n % 3) * 0.55);
+      for (i = -45; i <= 45; i++) {
+        var a = i * 0.25 + t * 0.6, y1 = Math.sin(a) * 90, y2 = Math.sin(a + 2.5) * 90;
+        circle(i * 16, y1, 2.5 + Math.cos(a), 0.3 * k); circle(i * 16, y2, 2.5 + Math.cos(a + 2.5), 0.3 * k);
+        if (i % 3 === 0) { g.beginPath(); g.moveTo(i * 16, y1); g.lineTo(i * 16, y2); g.strokeStyle = ink(0.13 * k); g.stroke(); }
+      }
+      g.restore();
+    }
+    if (motif === 2) for (i = 0; i < 6; i++) {
+      var rx = 120 + i * 75, ry = rx * 0.34, tilt = i * 0.5 + t * 0.04, b = t * (0.5 - i * 0.06) + i * 2;
+      g.save(); g.translate(cx, cy); g.rotate(tilt);
+      g.beginPath(); g.ellipse(0, 0, rx, ry, 0, 0, 6.29); g.strokeStyle = ink(0.17 * k); g.stroke();
+      circle(rx * Math.cos(b), ry * Math.sin(b), 4, 0.6); circle(rx * Math.cos(b), ry * Math.sin(b), 11, 0.14);
+      g.restore();
+    }
+    if (motif === 3) {
+      var pts = [];
+      for (i = 0; i < 55; i++) pts.push([rnd(i + 2) * W + Math.sin(t * 0.2 + i) * 40, rnd(i + 90) * H + Math.cos(t * 0.17 + i * 2) * 40]);
+      pts.forEach(function (q, j) {
+        circle(q[0], q[1], 2.4, 0.45);
+        for (var m = j + 1; m < pts.length; m++) {
+          var d = Math.hypot(q[0] - pts[m][0], q[1] - pts[m][1]);
+          if (d < 150) { g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(pts[m][0], pts[m][1]); g.strokeStyle = ink((1 - d / 150) * 0.26 * k); g.stroke(); }
+        }
+      });
+    }
+    if (motif === 4) for (i = 0; i < 28; i++) {
+      var r = 8 + rnd(i + 4) * 38;
+      x = rnd(i + 11) * W + Math.sin(t * 0.5 + i) * 22; y = ((rnd(i + 31) - t * (0.012 + rnd(i) * 0.02)) % 1 + 1) % 1 * (H + 100) - 50;
+      circle(x, y, r, 0.07 * k); circle(x, y, r, 0.24 * k, true); circle(x - r * 0.35, y - r * 0.35, r * 0.13, 0.45);
+    }
+    if (motif === 5) [[cx, cy], [W - cx, H * 0.8]].forEach(function (q, j) {
+      for (i = 0; i < 8; i++) { var f = (i / 8 + t * 0.045 + j * 0.06) % 1; circle(q[0], q[1], f * Math.max(W, H) * 0.45, (1 - f) * 0.26 * k, true); }
+    });
+  }
+  function size() {
+    var d = Math.min(devicePixelRatio, 1.5); W = innerWidth; H = innerHeight;
+    c.width = W * d; c.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); draw(0);
+  }
+  addEventListener('resize', size); size();
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, last = 0;
+  requestAnimationFrame(function frame(now) {
+    requestAnimationFrame(frame);
+    var v = document.querySelector('.view.active'), id = v ? v.id + document.documentElement.dataset.theme : '';
+    if (now - last < 33 || (still && id === shown)) return;
+    last = now; shown = id; draw(still ? 0 : now * 0.001);
+  });
+})();
+</script>
+<style>
+:root{--frost-edge:rgba(255,255,255,.85);--frost-shine:rgba(255,255,255,.9)}
+[data-theme=dark]{--frost-edge:rgba(220,190,230,.24);--frost-shine:rgba(255,255,255,.14)}
+html body .card,html body .panel,html body .glossary-item,html body .challenge-choice,html body .map-node,html body .constellation button,html body .quizopt,html body .expert-detail .concept-box,html body .terminal,html body .state-display,html body .secret,html body #genevaProgress{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 72%,transparent),color-mix(in srgb,var(--panel) 38%,transparent));
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);
+  border:1px solid var(--frost-edge);
+  box-shadow:inset 0 1px 0 var(--frost-shine),0 14px 38px rgba(126,90,170,.16)}
+html body .modalbox{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);border:1px solid var(--frost-edge)}
+</style>
+<style>
+body:not(:has(#home.active)){background:radial-gradient(circle at 10% 5%,rgba(217,157,189,.22),transparent 30%),radial-gradient(circle at 90% 20%,rgba(217,157,189,.2),transparent 32%),var(--bg)}
+body:not(:has(#home.active)) .ambient-particles i{background:var(--pink);box-shadow:0 0 12px var(--pink)}
+</style>
+</body></html>
