@@ -11,6 +11,7 @@
 [data-theme=dark]{--bg:#17131e;--ink:#f1eaf3;--muted:#b5a8bd;--panel:rgba(44,34,53,.78);--line:rgba(220,190,230,.18);--pink:#bd83a9;color-scheme:dark}
 *{box-sizing:border-box}
 html{overflow-x:clip}
+body{transition:background .35s,color .35s}
 body{margin:0;min-height:100vh;color:var(--ink);font-family:'Space Grotesk',sans-serif;background:radial-gradient(circle at 10% 5%,rgba(217,157,189,.22),transparent 30%),radial-gradient(circle at 90% 25%,rgba(183,164,219,.22),transparent 30%),var(--bg)}
 nav{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,5vw,70px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font:12px 'Press Start 2P',monospace}
@@ -33,11 +34,19 @@ nav button{border-radius:999px;padding:9px 14px}
 .hero{position:relative;isolation:isolate}
 [dir=rtl] .hero h1{word-spacing:normal;letter-spacing:0} [dir=rtl] .eyebrow{letter-spacing:0}
 @media(max-width:800px){.hero{grid-template-columns:1fr}#dna3d{height:460px}}
+html body .switch{position:relative;width:62px;height:34px;flex:0 0 62px;padding:0;border:0;border-radius:99px;cursor:pointer;background:linear-gradient(135deg,#f3dbe7,#d9cdef);box-shadow:inset 0 1px 4px rgba(60,30,70,.22);transition:background .5s;transform:none;backdrop-filter:none}
+html[data-theme=dark] body .switch{background:linear-gradient(135deg,#573f66,#2c2340)}
+.knob{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:99px;background:#fff;box-shadow:0 3px 9px rgba(0,0,0,.22);transition:transform .55s cubic-bezier(.34,1.5,.64,1),width .25s,background .4s}
+[data-theme=dark] .knob{transform:translateX(28px);background:#241b31}
+.switch:active .knob{width:34px}[data-theme=dark] .switch:active .knob{transform:translateX(22px)}
+.knob svg{position:absolute;top:50%;left:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;transition:transform .6s cubic-bezier(.34,1.5,.64,1),opacity .35s}
+.sun{color:#bd83a9}.moon{color:#f1d9ea;opacity:0;transform:rotate(-90deg) scale(.3)}
+[data-theme=dark] .sun{opacity:0;transform:rotate(90deg) scale(.3)}[data-theme=dark] .moon{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <nav><a class="brand" href="/Geneva/"><svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="GENEVA DNA and quantum emblem"><defs><linearGradient id="genevaMark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d99dbd"/><stop offset=".52" stop-color="#a99bd8"/><stop offset="1" stop-color="#8fc8bd"/></linearGradient></defs><circle cx="24" cy="24" r="20" fill="none" stroke="url(#genevaMark)" stroke-width="1.5" opacity=".65"/><ellipse cx="24" cy="24" rx="20" ry="8" fill="none" stroke="url(#genevaMark)" stroke-width="1.5" transform="rotate(-34 24 24)"/><path d="M16 9 C37 16 11 31 32 39 M32 9 C11 16 37 31 16 39" fill="none" stroke="url(#genevaMark)" stroke-width="2.2" stroke-linecap="round"/><path d="M18 14 L30 14 M15 21 L33 21 M15 28 L33 28 M18 35 L30 35" stroke="currentColor" stroke-width="1.2" opacity=".55"/><circle cx="24" cy="24" r="2.5" fill="currentColor"/></svg><span>GENE<span>V</span>A</span></a>
-<div><button id="lang" type="button">عربي</button> <button id="mode" type="button" aria-label="Switch light or dark">☾</button></div></nav>
+<div style="display:flex;gap:8px;align-items:center"><button id="lang" type="button">عربي</button> <button type="button" class="switch" id="mode" role="switch" aria-checked="false" aria-label="Dark mode"><span class="knob"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300L19 19M5 19l1.700-1.700M17.300 6.700L19 5"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.500A8.500 8.500 0 019.500 4a8.500 8.500 0 1010.500 10.500z"/></svg></span></button></div></nav>
 <main class="hero">
 <div>
 <div class="eyebrow" data-ar="خطأ ٤٠٤ · التسلسل غير موجود">ERROR 404 · SEQUENCE NOT FOUND</div>
@@ -48,7 +57,18 @@ nav button{border-radius:999px;padding:9px 14px}
 <div id="dna3d" role="img" aria-label="Glass DNA strand with a missing section"></div>
 </main>
 <script>
-document.getElementById('mode').onclick=function(){var d=document.documentElement,dark=d.dataset.theme!=='dark';d.dataset.theme=dark?'dark':'light';this.textContent=dark?'☀':'☾'};
+(function(){
+  function spread(btn, change) {
+    const root = document.documentElement;
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return change();
+    const r = btn.getBoundingClientRect();
+    root.style.setProperty('--tx', r.left + r.width / 2 + 'px'); root.style.setProperty('--ty', r.top + r.height / 2 + 'px');
+    document.startViewTransition(change);
+  }
+  const sw = document.querySelector('.switch'), sync = () => sw.setAttribute('aria-checked', document.documentElement.dataset.theme === 'dark');
+  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); sync();
+  sw.onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; };
+})();
 document.getElementById('lang').onclick=function(){var d=document.documentElement,ar=d.lang!=='ar';d.lang=ar?'ar':'en';d.dir=ar?'rtl':'ltr';this.textContent=ar?'English':'عربي';document.querySelectorAll('[data-ar]').forEach(function(e){if(!e.dataset.en)e.dataset.en=e.innerHTML;e.innerHTML=ar?e.dataset.ar:e.dataset.en})};
 document.getElementById('back').onclick=function(){if(history.length>1)history.back();else location.href='/Geneva/'};
 </script>
